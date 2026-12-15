@@ -1,0 +1,72 @@
+---
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const site = 'https://shvil.run';
+---
+<!doctype html>
+<html lang={lang} dir={s.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{s.title}</title>
+    <meta name="description" content={s.description} />
+    <link rel="canonical" href={`${site}/${lang}/`} />
+    <link rel="alternate" hreflang="he" href={`${site}/he/`} />
+    <link rel="alternate" hreflang="en" href={`${site}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={s.title} />
+    <meta property="og:description" content={s.description} />
+    <meta property="og:image" content={`${site}/shvil-badge.png`} />
+    <meta property="og:url" content={`${site}/${lang}/`} />
+    <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_US'} />
+    <meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1E2320" media="(prefers-color-scheme: dark)" />
+    <!-- Apply the saved theme before first paint (no flash). -->
+    <script is:inline>
+      try {
+        var th = localStorage.getItem('theme');
+        if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@300;400;600&display=swap"
+    />
+    <style is:global>
+      :root {
+        color-scheme: light dark;
+        --ground: light-dark(#F6F1E7, #1E2320);
+        --surface: light-dark(#FFFFFF, #272D29);
+        --ink: light-dark(#1E2320, #F6F1E7);
+        --muted: light-dark(#5C5A52, #C2BBAD);
+        --line: light-dark(#CFC3AE, #3E4640);
+        --trail: #B5481F;
+        --trail-text: light-dark(#B5481F, #EE8E66);
+        --olive: #4F5D2F;
+        --dusk: #2F4858;
+        --sunrise: #F0A202;
+        --on: #FFFFFF;
+        --display: 'Secular One', 'Heebo', system-ui, sans-serif;
+        --body: 'Heebo', system-ui, sans-serif;
+      }
+      :root[data-theme='light'] { color-scheme: light; }
+      :root[data-theme='dark'] { color-scheme: dark; }
+      *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+      html { scroll-padding-top: 80px; }
+      body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 var(--body); overflow-x: clip; }
+      h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; margin: 0; }
+      a { color: var(--trail-text); }
+      :focus-visible { outline: 3px solid var(--sunrise); outline-offset: 2px; }
+      .wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

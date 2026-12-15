@@ -1,0 +1,33 @@
+---
+// On Cloudflare, src/worker.ts handles "/" before this file is reached.
+// This page is the fallback (local dev or static hosting): same order —
+// saved choice, then browser language, then Hebrew.
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shvil</title>
+    <link rel="alternate" hreflang="he" href="https://shvil.run/he/" />
+    <link rel="alternate" hreflang="en" href="https://shvil.run/en/" />
+    <script is:inline>
+      (function () {
+        var pick = null;
+        var m = document.cookie.match(/(?:^|;\s*)lang=(he|en)\b/);
+        if (m) pick = m[1];
+        if (!pick) { try { var s = localStorage.getItem('lang'); if (s === 'he' || s === 'en') pick = s; } catch (e) {} }
+        if (!pick) {
+          var list = navigator.languages || [navigator.language || ''];
+          for (var i = 0; i < list.length && !pick; i++) {
+            var b = String(list[i]).toLowerCase().split('-')[0];
+            if (b === 'he' || b === 'iw') pick = 'he'; else if (b === 'en') pick = 'en';
+          }
+        }
+        location.replace('/' + (pick || 'he') + '/');
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/he/" /></noscript>
+  </head>
+  <body><a href="/he/">עברית</a> · <a href="/en/">English</a></body>
+</html>

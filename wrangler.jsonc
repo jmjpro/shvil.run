@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shvil",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only "/" runs the worker (to pick a language); everything else is served straight from dist.
+    "run_worker_first": ["/"]
+  },
+  "routes": [
+    { "pattern": "shvil.run", "custom_domain": true },
+    { "pattern": "www.shvil.run", "custom_domain": true }
+  ]
+}
