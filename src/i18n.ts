@@ -21,6 +21,8 @@ export const t = {
       opens: 'הליווי נפתח ביוני 2027',
       cta: 'להצטרפות לרשימת ההמתנה',
       follow: 'לעקוב באינסטגרם',
+      followShort: 'לעקוב ב-',
+      igLabel: 'Shvil באינסטגרם',
     },
     story: {
       title: 'היי, אני יהושע',
@@ -95,6 +97,8 @@ export const t = {
       opens: 'Coaching opens June 2027',
       cta: 'Join the waiting list',
       follow: 'Follow on Instagram',
+      followShort: 'Follow ',
+      igLabel: 'Shvil on Instagram',
     },
     story: {
       title: 'Hi, I’m Yehoshua',

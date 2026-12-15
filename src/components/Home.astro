@@ -1,5 +1,6 @@
 ---
 import badge from './badge.svg?raw';
+import ig from './instagram.svg?raw';
 import { t, EMAIL, INSTAGRAM, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -49,8 +50,8 @@ const pct = (min: number) => Math.round((min / 120) * 100);
         <p class="lead">{s.hero.lead}</p>
         <p class="opens"><span class="dot" aria-hidden="true"></span>{s.hero.opens}</p>
         <div class="ctas">
-          <a class="btn" href="#join">{s.hero.cta}</a>
-          <a class="btn ghost" href={INSTAGRAM}>{s.hero.follow} · <bdi dir="ltr">@shvil.run</bdi></a>
+          <a class="btn" href="#join"><img class="ico-mark" src="/favicon.svg" alt="" width="24" height="24" />{s.hero.cta}</a>
+          <a class="btn ghost" href={INSTAGRAM}><span class="ico-ig" set:html={ig} /><span>{s.hero.followShort}<bdi dir="ltr">@shvil.run</bdi></span></a>
         </div>
       </div>
       <div class="hero-badge" role="img" aria-label={s.badgeLabel} set:html={badge} />
@@ -132,7 +133,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
         <div class="thanks" hidden tabindex="-1">
           <h3>{s.join.thanksTitle}</h3>
           <p>{s.join.thanksText}</p>
-          <a class="btn" href={INSTAGRAM}>{s.hero.follow} · <bdi dir="ltr">@shvil.run</bdi></a>
+          <a class="btn" href={INSTAGRAM}><span class="ico-ig" set:html={ig} /><span>{s.hero.followShort}<bdi dir="ltr">@shvil.run</bdi></span></a>
         </div>
       </form>
     </div>
@@ -144,7 +145,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
     <div class="brand"><img src="/favicon.svg" alt="" width="40" height="40" /><span>{s.footer.tagline}</span></div>
     <div class="foot-links">
       <a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a>
-      <a href={INSTAGRAM} dir="ltr">@shvil.run</a>
+      <a class="ig-link" href={INSTAGRAM} aria-label={s.hero.igLabel} title={s.hero.igLabel}><span class="ico-ig" set:html={ig} /></a>
     </div>
     <p class="small">© {new Date().getFullYear()} {s.footer.rights}</p>
   </div>
@@ -192,9 +193,15 @@ const pct = (min: number) => Math.round((min / 120) * 100);
   .opens { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; margin: 0 0 24px; }
   .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sunrise); }
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 13px 24px; border-radius: 999px; background: var(--trail); color: var(--on); text-decoration: none; font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: var(--trail); color: var(--on); text-decoration: none; font-weight: 600; }
   .btn:hover { filter: brightness(1.08); }
   .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .ico-mark { width: 24px; height: 24px; flex: none; margin-inline-start: -6px; }
+  .ico-ig { display: inline-flex; width: 20px; height: 20px; flex: none; }
+  .ico-ig :global(svg) { width: 100%; height: 100%; }
+  .ig-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); }
+  .ig-link .ico-ig { width: 24px; height: 24px; }
+  .ig-link:hover { color: var(--trail-text); }
   .hero-badge { width: min(100%, 480px); justify-self: center; }
   .hero-badge :global(svg) { width: 100%; height: auto; display: block; }
   @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .hero-badge { order: -1; width: min(70%, 320px); } }
@@ -264,7 +271,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
   .foot { padding-block: 40px; border-top: 1px solid var(--line); }
   .foot-grid { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
   .foot .brand { font-size: 22px; }
-  .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .foot-links { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; }
   .small { width: 100%; margin: 0; font-size: 14px; color: var(--muted); }
 </style>
 
