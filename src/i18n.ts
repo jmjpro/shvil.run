@@ -57,7 +57,7 @@ export const t = {
     how: {
       title: 'איך זה יעבוד',
       human: 'ליווי אמיתי, מאדם אמיתי. אני כותב ומעדכן כל תוכנית בעצמי, לפי איך שהריצות שלכם באמת מרגישות – לא אפליקציה שמייצרת תוכנית אוטומטית.',
-      note: 'התוכניות והמחירים יפורסמו לקראת יוני 2027. מי שברשימת ההמתנה ישמע ראשון – וייהנה ממחיר מייסדים.',
+      note: 'התוכניות והמחירים יפורסמו לקראת יוני 2027. מי שברשימת ההמתנה ישמע ראשון – ויקבל 20% הנחת מייסדים.',
       items: [
         { name: 'Shvil Online', text: 'תוכנית אישית שמתעדכנת כל שבוע, משוב על הריצות מ-Strava או Garmin, וזמינות בוואטסאפ.' },
         { name: 'Shvil Group', text: 'ריצות קבוצתיות באזור נחל שורק – ריצה נינוחה ואימון איכות בכל שבוע.' },
@@ -137,9 +137,9 @@ export const t = {
     gallery: { title: 'On the trail', label: 'Photos', prev: 'Previous photo', next: 'Next photo' },
     voices: { title: 'What runners say', label: 'Endorsements', prev: 'Previous', next: 'Next', sample: 'Sample' },
     how: {
-      title: 'How it will work',
+      title: 'How it’ll work',
       human: 'Real coaching from a real person. I write and adjust every plan myself, based on how your runs actually feel, not an app that generates one for you.',
-      note: 'Programmes and prices will be published ahead of June 2027. People on the waiting list hear first, and get a founding-runner price.',
+      note: 'Programs and prices will be published ahead of June 2027. People on the waiting list hear first, and get 20% off as founding runners.',
       items: [
         { name: 'Shvil Online', text: 'A personal plan updated every week, feedback on your runs from Strava or Garmin, and WhatsApp support.' },
         { name: 'Shvil Group', text: 'Group runs in the Nahal Sorek area: an easy run and a quality workout every week.' },
