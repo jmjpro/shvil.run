@@ -2,7 +2,8 @@
 // - www.shvil.run redirects to shvil.run.
 // - "/" picks a language: 1) saved choice (lang cookie), 2) browser language
 //   (Accept-Language), 3) Hebrew.
-// - POST /api/waitlist saves a waiting-list sign-up (KV).
+// - POST /api/waitlist saves a waiting-list sign-up (KV), at most 5 a minute
+//   from one IP address (SIGNUP_LIMIT).
 // - /admin lists the sign-ups (and /admin/waitlist.csv downloads them), only for
 //   people signed in through Cloudflare Access. Until ACCESS_TEAM_DOMAIN and
 //   ACCESS_AUD are set, /admin answers 404.
@@ -11,6 +12,7 @@
 interface Env {
   ASSETS: { fetch(req: Request): Promise<Response> };
   WAITLIST?: KVNamespace;
+  SIGNUP_LIMIT?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
   ACCESS_TEAM_DOMAIN?: string; // e.g. "yourteam.cloudflareaccess.com"
   ACCESS_AUD?: string; // the Access application's Audience (AUD) tag
 }
@@ -69,6 +71,13 @@ async function waitlist(request: Request, env: Env): Promise<Response> {
   const origin = request.headers.get('Origin');
   if (origin && new URL(origin).host !== new URL(request.url).host) {
     return json(403, { ok: false, error: 'origin' });
+  }
+
+  // Rate limit per IP address, so a bot can't flood the list (or use up KV writes).
+  if (env.SIGNUP_LIMIT) {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const { success } = await env.SIGNUP_LIMIT.limit({ key: `waitlist:${ip}` });
+    if (!success) return json(429, { ok: false, error: 'rate' });
   }
 
   let data: Record<string, unknown>;

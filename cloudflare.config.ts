@@ -19,6 +19,9 @@ export default defineConfig({
 			ASSETS: bindings.assets(),
 			// Waiting-list sign-ups, one key per email ("signup:<email>").
 			WAITLIST: bindings.kv({ id: "e855657465054bc9815786e2c72cb9eb" }),
+			// At most 5 waiting-list sign-ups a minute from one IP address.
+			// The namespace is any number unique within the Cloudflare account.
+			SIGNUP_LIMIT: bindings.rateLimit({ namespace: "1001", simple: { limit: 5, period: 60 } }),
 			// Cloudflare Access for /admin (Access app "Shvil admin", policy
 			// "Shvil admin (owner only)"). If either is emptied, /admin answers 404.
 			ACCESS_TEAM_DOMAIN: bindings.text("holy-grass-8db2.cloudflareaccess.com"),
