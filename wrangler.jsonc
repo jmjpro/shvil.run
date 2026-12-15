@@ -7,8 +7,9 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Only "/" runs the worker (to pick a language); everything else is served straight from dist.
-    "run_worker_first": ["/"]
+    // Every request runs the worker first: it redirects www to shvil.run and picks a
+    // language on "/"; everything else is passed straight to the static files.
+    "run_worker_first": true
   },
   "routes": [
     { "pattern": "shvil.run", "custom_domain": true },
