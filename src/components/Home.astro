@@ -98,7 +98,7 @@ const voices = endorsements.slice(0, 10);
         ))}
         <div class="road">
           <h3>{s.story.roadTitle}</h3>
-          <p>{s.story.roadText}</p>
+          <p>{s.story.roadText} {s.story.roadFollow} <a class="road-ig" href={INSTAGRAM}><span class="ico-ig" set:html={ig} /><bdi dir="ltr">@shvil.run</bdi></a></p>
           <div class="rows">
             <div class="row"><span class="lbl">{s.story.from}</span><span class="track"><span class="fill now" style={`width:${pct(103)}%`}></span></span><b dir="ltr">{s.story.fromTime}</b></div>
             <div class="row"><span class="lbl">{s.story.to}</span><span class="track"><span class="fill goal" style={`width:${pct(90)}%`}></span></span><b dir="ltr">{s.story.toTime}</b></div>
@@ -297,6 +297,10 @@ const voices = endorsements.slice(0, 10);
   .road { grid-column: 1 / -1; background: rgb(255 255 255 / 0.08); border-radius: 12px; padding: 20px; }
   .road h3 { font-size: 1.625rem; }
   .road p { margin: 8px 0 16px; font-size: 0.9375rem; }
+  .road-ig { display: inline-flex; align-items: center; gap: 6px; color: #FFFFFF; font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
+  .road-ig .ico-ig { width: 18px; height: 18px; }
+  .road-ig:hover { color: var(--sunrise); }
+  .road-ig:focus-visible { outline: 3px solid var(--sunrise); outline-offset: 2px; border-radius: 4px; }
   .rows { display: grid; gap: 10px; }
   .row { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 0.875rem; }
   .track { height: 12px; background: rgb(255 255 255 / 0.15); border-radius: 999px; overflow: hidden; }
