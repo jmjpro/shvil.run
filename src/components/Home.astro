@@ -229,7 +229,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
   .who { padding-block: clamp(48px, 7vw, 96px); }
   .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-  .card .big { display: block; font: 400 40px/1 var(--display); color: var(--olive); margin-bottom: 14px; text-align: match-parent; }
+  .card .big { display: block; white-space: nowrap; font: 400 clamp(30px, 3.2vw, 40px)/1 var(--display); color: var(--olive); margin-bottom: 14px; text-align: match-parent; }
   :root[data-theme='dark'] .card .big { color: #A9B97A; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .card .big { color: #A9B97A; } }
   .card h3 { font-size: 22px; margin-bottom: 8px; }
