@@ -52,7 +52,7 @@ export const t = {
       ],
     },
     gallery: { title: 'על השביל', label: 'תמונות', prev: 'הקודם', next: 'הבא' },
-    voices: { title: 'מה אומרים הרצים', label: 'המלצות', prev: 'הקודמת', next: 'הבאה' },
+    voices: { title: 'מה אומרים הרצים', label: 'המלצות', prev: 'הקודמת', next: 'הבאה', sample: 'דוגמה' },
     how: {
       title: 'איך זה יעבוד',
       human: 'ליווי אמיתי, מאדם אמיתי. אני כותב ומעדכן כל תוכנית בעצמי, לפי איך שהריצות שלכם באמת מרגישות – לא אפליקציה שמייצרת תוכנית אוטומטית.',
@@ -133,7 +133,7 @@ export const t = {
       ],
     },
     gallery: { title: 'On the trail', label: 'Photos', prev: 'Previous photo', next: 'Next photo' },
-    voices: { title: 'What runners say', label: 'Endorsements', prev: 'Previous', next: 'Next' },
+    voices: { title: 'What runners say', label: 'Endorsements', prev: 'Previous', next: 'Next', sample: 'Sample' },
     how: {
       title: 'How it will work',
       human: 'Real coaching from a real person. I write and adjust every plan myself, based on how your runs actually feel, not an app that generates one for you.',

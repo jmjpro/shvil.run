@@ -16,7 +16,11 @@ export interface Photo {
 }
 
 export const gallery: Photo[] = [
-  { file: 'placeholder-1.jpg', alt: { en: 'Placeholder photo 1', he: 'תמונה זמנית 1' } },
-  { file: 'placeholder-2.jpg', alt: { en: 'Placeholder photo 2', he: 'תמונה זמנית 2' } },
-  { file: 'placeholder-3.jpg', alt: { en: 'Placeholder photo 3', he: 'תמונה זמנית 3' } },
+  // Illustrations for the soft launch: replace with real photos.
+  { file: 'sunrise-hills.jpg', alt: { en: 'Illustration: a runner climbing a hill at sunrise', he: 'איור: רץ עולה בגבעה בזריחה' } },
+  { file: 'winding-trail.jpg', alt: { en: 'Illustration: a runner on a winding trail through green hills', he: 'איור: רץ בשביל מתפתל בין גבעות ירוקות' } },
+  { file: 'group-run.jpg', alt: { en: 'Illustration: three runners together at sunset', he: 'איור: שלושה רצים יחד בשקיעה' } },
+  { file: 'track-dusk.jpg', alt: { en: 'Illustration: a runner on a track at dusk', he: 'איור: רץ במסלול אתלטיקה בין ערביים' } },
+  { file: 'night-run.jpg', alt: { en: 'Illustration: a runner with a headlamp under the moon', he: 'איור: רץ עם פנס ראש תחת הירח' } },
+  { file: 'colorado-peaks.jpg', alt: { en: 'Illustration: a runner below snowy mountains', he: 'איור: רץ מתחת להרים מושלגים' } },
 ];

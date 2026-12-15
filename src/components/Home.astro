@@ -145,6 +145,7 @@ const voices = endorsements.slice(0, 10);
               <figure class="voice">
                 <blockquote><p>{v.quote[lang]}</p></blockquote>
                 <figcaption><b>{v.name}</b>{v.context && <span>{v.context[lang]}</span>}</figcaption>
+                {v.sample && <span class="sample">{s.voices.sample}</span>}
               </figure>
             </li>
           ))}
@@ -305,6 +306,8 @@ const voices = endorsements.slice(0, 10);
   :global([dir='rtl']) .voice blockquote p::before { content: '”'; }
   .voice figcaption { display: grid; gap: 2px; font-size: 0.9375rem; }
   .voice figcaption span { color: var(--muted); }
+  .voice { position: relative; }
+  .voice .sample { position: absolute; top: 16px; inset-inline-end: 16px; font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
   .join { background: var(--sunrise); color: #1E2320; padding-block: clamp(48px, 7vw, 96px); }
   .join-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
   .join a { color: #1E2320; }
