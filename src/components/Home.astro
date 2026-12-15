@@ -6,7 +6,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
 const other: Lang = lang === 'he' ? 'en' : 'he';
-// Road to 1:30: best 1:45 -> goal 1:30, shown against a 2:00 scale.
+// Road to 1:30: best 1:43 -> goal 1:30, shown against a 2:00 scale.
 const pct = (min: number) => Math.round((min / 120) * 100);
 ---
 <header class="top">
@@ -72,7 +72,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
           <h3>{s.story.roadTitle}</h3>
           <p>{s.story.roadText}</p>
           <div class="rows">
-            <div class="row"><span class="lbl">{s.story.from}</span><span class="track"><span class="fill now" style={`width:${pct(105)}%`}></span></span><b dir="ltr">1:45</b></div>
+            <div class="row"><span class="lbl">{s.story.from}</span><span class="track"><span class="fill now" style={`width:${pct(103)}%`}></span></span><b dir="ltr">1:43</b></div>
             <div class="row"><span class="lbl">{s.story.to}</span><span class="track"><span class="fill goal" style={`width:${pct(90)}%`}></span></span><b dir="ltr">1:30</b></div>
           </div>
         </div>

@@ -48,7 +48,7 @@ export const t = {
         { big: '10–42.2K', name: 'מ-10 ק"מ ועד מרתון', text: 'כבר רצים, ורוצים להתכונן נכון למרוץ, לשפר שיא או לסיים מרתון בלי להישבר.' },
         { big: 'שטח', name: 'שבילים והרים', text: 'שבילים, עליות וירידות ומרחקים ארוכים – מהגבעות של השפלה ועד מרוצי אולטרה.' },
         { big: 'נשים', name: 'רצות', text: 'מקום תומך לנשים בכל רמה, כולל אפשרות לקבוצה לנשים בלבד.' },
-        { big: '+50', name: 'ריצה אחרי 50', text: 'מתחילים, חוזרים או משתפרים אחרי גיל 50, עם אימונים שמכבדים את ההתאוששות. אני בן 51, ועדיין רודף אחרי שיאים.' },
+        { big: '35+', name: 'רצי מאסטרס', text: 'רצים ורצות אחרי גיל 35 שרוצים להמשיך להשתפר, עם אימונים שמכבדים את ההתאוששות. אני בן 51, ועדיין רודף אחרי שיאים.' },
       ],
     },
     how: {
@@ -127,7 +127,7 @@ export const t = {
         { big: '10–42.2K', name: '10K to marathon', text: 'Already running, and want to train properly for a race, set a new best or finish a marathon strong.' },
         { big: 'OFF-ROAD', name: 'Trail and mountain', text: 'Trails, climbs and long distances, from the hills of the Shfela to ultra races.' },
         { big: 'WOMEN', name: 'Women runners', text: 'A supportive place for women at every level, including a women-only group option.' },
-        { big: '50+', name: 'Running after 50', text: 'Starting, coming back or getting faster after 50, with training that respects recovery. I’m 51 and still chasing PBs.' },
+        { big: '35+', name: 'Masters runners', text: 'Running strong after 35, 45 or 55, with training that respects recovery. I’m 51 and still chasing PBs.' },
       ],
     },
     how: {
