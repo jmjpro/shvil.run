@@ -8,7 +8,7 @@ One-page site for Shvil running coaching. Astro (static) on Cloudflare Workers w
 - Text for both languages lives in `src/i18n.ts`. Brand: see the Shvil design system.
 - Waiting list: the form posts to `/api/waitlist` (in `src/worker.ts`), which saves each sign-up in the `WAITLIST` KV namespace (one key per email, so repeats overwrite instead of duplicating).
 - Admin: `/admin` lists sign-ups and `/admin/waitlist.csv` downloads them. It only works behind Cloudflare Access: create a self-hosted Access application for `shvil.run/admin` (allow only your email), then put the team domain and the application's AUD tag in `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` in `cloudflare.config.ts` and deploy. Until both are set, `/admin` answers 404.
-- Fonts (Secular One, Heebo) are self-hosted via @fontsource. Share images: `public/og-he.png`, `public/og-en.png` (1200×630).
+- Fonts (Secular One, Heebo) are self-hosted from `src/assets/fonts/` (Hebrew and Latin subsets, woff2; SIL Open Font License), declared in `src/styles/fonts.css`. Share images: `public/og-he.png`, `public/og-en.png` (1200×630).
 
 ## Commands
 

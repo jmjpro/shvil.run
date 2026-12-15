@@ -1,13 +1,16 @@
 ---
-import '@fontsource/secular-one/400.css';
-import '@fontsource/heebo/300.css';
-import '@fontsource/heebo/400.css';
-import '@fontsource/heebo/600.css';
+import '../styles/fonts.css';
+import secularHe from '../assets/fonts/secular-one-hebrew-400-normal.woff2?url';
+import secularLa from '../assets/fonts/secular-one-latin-400-normal.woff2?url';
+import heeboHe from '../assets/fonts/heebo-hebrew-400-normal.woff2?url';
+import heeboLa from '../assets/fonts/heebo-latin-400-normal.woff2?url';
 import { t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
 const site = 'https://shvil.run';
+// Preload the two fonts the first screen needs, in the page's script.
+const preload = lang === 'he' ? [secularHe, heeboHe] : [secularLa, heeboLa];
 ---
 <!doctype html>
 <html lang={lang} dir={s.dir}>
@@ -21,6 +24,7 @@ const site = 'https://shvil.run';
     <link rel="alternate" hreflang="en" href={`${site}/en/`} />
     <link rel="alternate" hreflang="x-default" href={`${site}/`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {preload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <meta property="og:title" content={s.title} />
     <meta property="og:description" content={s.description} />
     <meta property="og:image" content={`${site}${s.ogImage}`} />
