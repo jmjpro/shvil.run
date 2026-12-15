@@ -8,6 +8,7 @@ export const t = {
     description:
       'שביל – ליווי ריצה לכל רץ ורצה, מ-5 ק"מ ראשונים ועד אולטרה, באזור נחל שורק ואונליין, בעברית ובאנגלית. הליווי נפתח ביוני 2027.',
     otherLangLabel: 'English',
+    langLabel: 'שפה',
     themeLabel: 'ערכת צבעים',
     theme: { system: 'מערכת', light: 'בהיר', dark: 'כהה' },
     nav: { story: 'עליי', who: 'למי זה מתאים', how: 'איך זה יעבוד', join: 'רשימת המתנה' },
@@ -73,6 +74,7 @@ export const t = {
     description:
       'Shvil is running coaching for every runner, from a first 5K to ultra, in the Nahal Sorek area and online, in English and Hebrew. Coaching opens June 2027.',
     otherLangLabel: 'עברית',
+    langLabel: 'Language',
     themeLabel: 'Colour theme',
     theme: { system: 'System', light: 'Light', dark: 'Dark' },
     nav: { story: 'About', who: 'Who it’s for', how: 'How it works', join: 'Waiting list' },
