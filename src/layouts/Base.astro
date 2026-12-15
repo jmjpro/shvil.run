@@ -1,4 +1,8 @@
 ---
+import '@fontsource/secular-one/400.css';
+import '@fontsource/heebo/300.css';
+import '@fontsource/heebo/400.css';
+import '@fontsource/heebo/600.css';
 import { t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,7 +23,12 @@ const site = 'https://shvil.run';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={s.title} />
     <meta property="og:description" content={s.description} />
-    <meta property="og:image" content={`${site}/shvil-badge.png`} />
+    <meta property="og:image" content={`${site}${s.ogImage}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={s.badgeLabel} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content={`${site}/${lang}/`} />
     <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_US'} />
     <meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)" />
@@ -31,12 +40,6 @@ const site = 'https://shvil.run';
         if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th;
       } catch (e) {}
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@300;400;600&display=swap"
-    />
     <style is:global>
       :root {
         color-scheme: light dark;

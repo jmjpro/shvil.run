@@ -53,7 +53,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
           <a class="btn ghost" href={INSTAGRAM}>{s.hero.follow} · <bdi dir="ltr">@shvil.run</bdi></a>
         </div>
       </div>
-      <div class="hero-badge" role="img" aria-label="Shvil · Running badge" set:html={badge} />
+      <div class="hero-badge" role="img" aria-label={s.badgeLabel} set:html={badge} />
     </div>
   </section>
 
@@ -97,6 +97,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
   <section id="how" class="how">
     <div class="wrap">
       <h2>{s.how.title}</h2>
+      <p class="human">{s.how.human}</p>
       <div class="plans">
         {s.how.items.map((it) => (
           <article class="plan"><h3 dir="ltr">{it.name}</h3><p>{it.text}</p></article>
@@ -113,14 +114,26 @@ const pct = (min: number) => Math.round((min / 120) * 100);
         <p>{s.join.text}</p>
         <p class="direct">{s.join.or}<a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a></p>
       </div>
-      <form id="waitlist" data-email={EMAIL} data-subject={s.join.mailSubject}>
-        <label>{s.join.name}<input name="name" autocomplete="name" required /></label>
-        <label>{s.join.email}<input name="email" type="email" autocomplete="email" dir="ltr" required /></label>
-        <label>{s.join.goal}
-          <select name="goal">{s.join.goals.map((g) => <option>{g}</option>)}</select>
-        </label>
-        <button type="submit">{s.join.submit}</button>
-        <p class="sent" hidden>{s.join.sent}<a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a></p>
+      <form id="waitlist" method="post" action="/api/waitlist" data-lang={lang} data-sending={s.join.sending} data-invalid={s.join.invalid} novalidate>
+        <div class="fields">
+          <label>{s.join.name}<input name="name" autocomplete="name" maxlength="100" required /></label>
+          <label>{s.join.email}<input name="email" type="email" autocomplete="email" dir="ltr" maxlength="200" required /></label>
+          <label>{s.join.goal}
+            <select name="goal" required>
+              <option value="" disabled selected>{s.join.choose}</option>
+              {s.join.goals.map((g) => <option>{g}</option>)}
+            </select>
+          </label>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+          <button type="submit">{s.join.submit}</button>
+          <p class="msg" role="status" aria-live="polite"></p>
+          <p class="err" hidden>{s.join.error}<a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a></p>
+        </div>
+        <div class="thanks" hidden tabindex="-1">
+          <h3>{s.join.thanksTitle}</h3>
+          <p>{s.join.thanksText}</p>
+          <a class="btn" href={INSTAGRAM}>{s.hero.follow} · <bdi dir="ltr">@shvil.run</bdi></a>
+        </div>
       </form>
     </div>
   </section>
@@ -161,6 +174,15 @@ const pct = (min: number) => Math.round((min / 120) * 100);
   .pick select:focus-visible { outline: 3px solid var(--sunrise); outline-offset: 2px; }
   .lang { font-size: 15px; font-weight: 600; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
   @media (max-width: 760px) { .links { display: none; } }
+  @media (max-width: 560px) {
+    .bar { flex-wrap: nowrap; gap: 8px; min-height: 56px; }
+    .brand span { display: none; }
+    .tools { gap: 6px; }
+    .pick select { font-size: 14px; min-height: 40px; padding-inline: 32px 26px; }
+    .pick .ico { inset-inline-start: 10px; }
+    :global([dir='rtl']) .pick select { background-position: left 10px center; }
+    .pick select { background-position: right 10px center; }
+  }
 
   .hero { background: var(--ground); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding-block: clamp(40px, 7vw, 96px); }
@@ -183,7 +205,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
   .story p { max-width: 34em; }
   .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-content: start; }
   .fact { display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
-  .fact .big { font: 400 clamp(32px, 4vw, 46px)/1 var(--display); color: var(--sunrise); text-align: start; }
+  .fact .big { font: 400 clamp(32px, 4vw, 46px)/1 var(--display); color: var(--sunrise); text-align: match-parent; }
   .road { grid-column: 1 / -1; background: rgb(255 255 255 / 0.08); border-radius: 12px; padding: 20px; }
   .road h3 { font-size: 26px; }
   .road p { margin: 8px 0 16px; font-size: 15px; }
@@ -200,7 +222,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
   .who { padding-block: clamp(48px, 7vw, 96px); }
   .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-  .card .big { display: block; font: 400 40px/1 var(--display); color: var(--olive); margin-bottom: 14px; text-align: start; }
+  .card .big { display: block; font: 400 40px/1 var(--display); color: var(--olive); margin-bottom: 14px; text-align: match-parent; }
   :root[data-theme='dark'] .card .big { color: #A9B97A; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .card .big { color: #A9B97A; } }
   .card h3 { font-size: 22px; margin-bottom: 8px; }
@@ -214,6 +236,7 @@ const pct = (min: number) => Math.round((min / 120) * 100);
   .plan h3 { font-size: 26px; margin-bottom: 8px; }
   .plan p { margin: 0; }
   .note { margin: 28px 0 0; font-weight: 600; max-width: 44em; }
+  .human { font-size: clamp(18px, 2vw, 21px); font-weight: 300; max-width: 40em; margin: -4px 0 28px; }
   @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
 
   .join { background: var(--trail); color: var(--on); padding-block: clamp(48px, 7vw, 96px); }
@@ -225,8 +248,17 @@ const pct = (min: number) => Math.round((min / 120) * 100);
   input, select { font: 400 16px/1.4 var(--body); padding: 12px 14px; border: 1.5px solid #8C8579; border-radius: 8px; background: var(--ground); color: var(--ink); min-height: 48px; }
   button { font: 600 17px/1 var(--body); padding: 14px 24px; border: 0; border-radius: 999px; background: var(--trail); color: var(--on); cursor: pointer; min-height: 48px; }
   button:hover { filter: brightness(1.08); }
-  form .sent { margin: 0; font-size: 15px; }
-  form .sent a { color: var(--trail-text); }
+  form .fields { display: grid; gap: 14px; }
+  form .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  form .msg { margin: 0; font-size: 15px; min-height: 1px; }
+  form .msg:empty { display: none; }
+  form .err { margin: 0; font-size: 15px; color: light-dark(#9A3412, #F4A37F); }
+  form .err a, form .thanks a:not(.btn) { color: var(--trail-text); }
+  form .thanks h3 { font-size: 28px; margin-bottom: 8px; }
+  form .thanks p { margin: 0 0 18px; }
+  form .thanks .btn { color: var(--on); }
+  button[disabled] { opacity: 0.7; cursor: progress; }
+  form [hidden] { display: none !important; }
   @media (max-width: 760px) { .join-grid { grid-template-columns: 1fr; } }
 
   .foot { padding-block: 40px; border-top: 1px solid var(--line); }
@@ -261,14 +293,47 @@ const pct = (min: number) => Math.round((min / 120) * 100);
     window.location.href = `/${l}/${window.location.hash}`;
   });
 
-  // Waiting list: opens a ready-to-send email to run@shvil.run (no server yet).
+  // Waiting list: posts to /api/waitlist (src/worker.ts), which saves the
+  // sign-up and emails the coach. Shows the result in place.
   const form = document.getElementById('waitlist') as HTMLFormElement | null;
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nGoal: ${d.get('goal')}\nLanguage: ${document.documentElement.lang}`;
-    const href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(form.dataset.subject || '')}&body=${encodeURIComponent(body)}`;
-    form.querySelector<HTMLElement>('.sent')!.hidden = false;
-    window.location.href = href;
-  });
+  if (form) {
+    const btn = form.querySelector('button') as HTMLButtonElement;
+    const msg = form.querySelector('.msg') as HTMLElement;
+    const err = form.querySelector('.err') as HTMLElement;
+    const fields = form.querySelector('.fields') as HTMLElement;
+    const thanks = form.querySelector('.thanks') as HTMLElement;
+    const label = btn.textContent;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      msg.textContent = '';
+      if (!form.checkValidity()) {
+        msg.textContent = form.dataset.invalid || '';
+        (form.querySelector(':invalid') as HTMLElement | null)?.focus();
+        return;
+      }
+      const d = new FormData(form);
+      btn.disabled = true;
+      btn.textContent = form.dataset.sending || '…';
+      try {
+        const res = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: d.get('name'), email: d.get('email'), goal: d.get('goal'),
+            website: d.get('website'), lang: form.dataset.lang,
+          }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        fields.hidden = true;
+        thanks.hidden = false;
+        thanks.focus();
+      } catch {
+        err.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label;
+      }
+    });
+  }
 </script>
