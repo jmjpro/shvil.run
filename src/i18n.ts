@@ -13,7 +13,7 @@ export const t = {
     ogImage: '/og-he.png',
     themeLabel: 'ערכת צבעים',
     theme: { system: 'מערכת', light: 'בהיר', dark: 'כהה' },
-    nav: { story: 'עליי', who: 'למי זה מתאים', how: 'איך זה יעבוד', join: 'רשימת המתנה' },
+    nav: { story: 'עליי', who: 'למי זה מתאים', how: 'איך זה יעבוד', voices: 'המלצות', join: 'רשימת המתנה' },
     hero: {
       kicker: 'ליווי ריצה · נחל שורק ואונליין',
       title: 'השביל מתחיל כאן',
@@ -95,7 +95,7 @@ export const t = {
     ogImage: '/og-en.png',
     themeLabel: 'Colour theme',
     theme: { system: 'System', light: 'Light', dark: 'Dark' },
-    nav: { story: 'About', who: 'Who it’s for', how: 'How it works', join: 'Waiting list' },
+    nav: { story: 'About', who: 'Who it’s for', how: 'How it works', voices: 'Testimonials', join: 'Waiting list' },
     hero: {
       kicker: 'Running coaching · Nahal Sorek & online',
       title: 'The path starts here',
