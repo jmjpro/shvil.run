@@ -33,7 +33,7 @@ export const t = {
       ],
       facts: [
         { big: '50+', label: 'מעל גיל 50, ה-VO₂ max שלי 54 (לפי Garmin): כושר אירובי של בן 20' },
-        { big: '4', label: 'שנות קרוס־קאנטרי ומסלול בתיכון' },
+        { big: '4\u00a0+\u00a04', label: 'שנים: קרוס־קאנטרי ומסלול בתיכון אז, ועוד ארבע שנים של ריצה עכשיו' },
         { big: '2 × 42.2K', label: 'מרתונים (ועוד 2 חצאי מרתון) ב-4 השנים האחרונות' },
         { big: '44:03', label: 'השיא שלי ב-10 ק"מ' },
       ],
@@ -117,7 +117,7 @@ export const t = {
       ],
       facts: [
         { big: '50+', label: 'years old, with a VO₂ max of 54 (Garmin): the aerobic fitness of a healthy 20-year-old' },
-        { big: '4', label: 'years of high-school cross country and track' },
+        { big: '4\u00a0+\u00a04', label: 'years: high-school cross country and track then, and the last four years running now' },
         { big: '2 × 42.2K', label: 'marathons (plus 2 half marathons) in the last 4 years' },
         { big: '44:03', label: 'my 10K best' },
       ],
