@@ -19,10 +19,10 @@ export default defineConfig({
 			ASSETS: bindings.assets(),
 			// Waiting-list sign-ups, one key per email ("signup:<email>").
 			WAITLIST: bindings.kv({ id: "e855657465054bc9815786e2c72cb9eb" }),
-			// Cloudflare Access for /admin. Fill both in after creating the Access
-			// application for shvil.run/admin; until then /admin answers 404.
-			ACCESS_TEAM_DOMAIN: bindings.text(""), // e.g. "yourteam.cloudflareaccess.com"
-			ACCESS_AUD: bindings.text(""), // the application's Audience (AUD) tag
+			// Cloudflare Access for /admin (Access app "Shvil admin", policy
+			// "Shvil admin (owner only)"). If either is emptied, /admin answers 404.
+			ACCESS_TEAM_DOMAIN: bindings.text("holy-grass-8db2.cloudflareaccess.com"),
+			ACCESS_AUD: bindings.text("9fcf9e208707700d6598cef5e3a71dcfeb3941bbd39b8adad9fba797bd9b4705"), // Access app "Shvil admin"
 		},
 	},
 });
