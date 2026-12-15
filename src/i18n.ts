@@ -17,7 +17,7 @@ export const t = {
     hero: {
       kicker: 'ליווי ריצה · נחל שורק ואונליין',
       title: 'השביל מתחיל כאן',
-      lead: 'ליווי ריצה לכל רץ ורצה, מ-5 הקילומטרים הראשונים ועד אולטרה. אימונים קבוצתיים באזור נחל שורק, ליווי אונליין מכל מקום, בעברית ובאנגלית.',
+      lead: 'ליווי ריצה לכל רץ ורצה, מ-5 הקילומטרים הראשונים ועד אותו בקיארד אולטרה. אימונים קבוצתיים באזור נחל שורק, ליווי אונליין מכל מקום, בעברית ובאנגלית.',
       opens: 'הליווי נפתח ביוני 2027',
       cta: 'להצטרפות לרשימת ההמתנה',
       follow: 'לעקוב באינסטגרם',
@@ -99,7 +99,7 @@ export const t = {
     hero: {
       kicker: 'Running coaching · Nahal Sorek & online',
       title: 'The path starts here',
-      lead: 'Running coaching for every runner, from a first 5K to ultra. Group runs in the Nahal Sorek area, online coaching from anywhere, in English and Hebrew.',
+      lead: 'Running coaching for every runner, from a first 5K to that backyard ultra. Group runs in the Nahal Sorek area, online coaching from anywhere, in English and Hebrew.',
       opens: 'Coaching opens June 2027',
       cta: 'Join the waiting list',
       follow: 'Follow on Instagram',
