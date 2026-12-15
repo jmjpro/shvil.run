@@ -32,7 +32,7 @@ export const t = {
         'אני לומד בקורס מדריכי ריצה ארוכה במכון וינגייט, ופותח את Shvil כדי ללוות רצים ורצות בדרך שלהם – בקצב שלהם.',
       ],
       facts: [
-        { big: '51', label: 'בגיל 51, ה-VO2 max שלי 54 (לפי Garmin): כושר אירובי של בן 20' },
+        { big: '50+', label: 'מעל גיל 50, ה-VO2 max שלי 54 (לפי Garmin): כושר אירובי של בן 20' },
         { big: '4', label: 'שנות קרוס־קאנטרי ומסלול בתיכון' },
         { big: '2 × 42.2', label: 'מרתונים (ועוד 2 חצאי מרתון) ב-4 השנים האחרונות' },
         { big: '44:00', label: 'השיא שלי ב-10 ק"מ' },
@@ -114,7 +114,7 @@ export const t = {
         'I’m training as a long-distance running instructor at the Wingate Institute, and starting Shvil to coach runners on their own path, at their own pace.',
       ],
       facts: [
-        { big: '51', label: 'years old, with a VO2 max of 54 (Garmin): the aerobic fitness of a healthy 20-year-old' },
+        { big: '50+', label: 'years old, with a VO2 max of 54 (Garmin): the aerobic fitness of a healthy 20-year-old' },
         { big: '4', label: 'years of high-school cross country and track' },
         { big: '2 × 42.2', label: 'marathons (plus 2 half marathons) in the last 4 years' },
         { big: '44:00', label: 'my 10K best' },
