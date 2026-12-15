@@ -23,6 +23,7 @@ export const t = {
       follow: 'לעקוב באינסטגרם',
       followShort: 'לעקוב ב-',
       igLabel: 'Shvil באינסטגרם',
+      pause: 'עצירת הסרטון', play: 'הפעלת הסרטון',
     },
     story: {
       title: 'היי, אני יהושע',
@@ -104,6 +105,7 @@ export const t = {
       follow: 'Follow on Instagram',
       followShort: 'Follow ',
       igLabel: 'Shvil on Instagram',
+      pause: 'Pause video', play: 'Play video',
     },
     story: {
       title: 'Hi, I’m Yehoshua',

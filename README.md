@@ -28,3 +28,7 @@ Why the two-step build: `cf build` expects the @astrojs/cloudflare adapter, whic
 - **Endorsements** ("What runners say"): add them to `src/data/endorsements.ts`. The file shows the format.
 
 For each: 0 items hides the section, 1–3 sit side by side, and 4–10 become a carousel with arrows (swipe on phones). Only the first 10 are used. The three photos there now are placeholders.
+
+## Hero video
+
+The hero plays `public/video/hero-av1.mp4` (with `hero-h264.mp4` for browsers without AV1) on screens 761px and wider. Phones, reduced-motion and data-saver visitors see the still image `src/assets/hero/poster.jpg`. To swap the video, keep it short (6–12 s), silent and about 1–3 MB, replace those files with the same names, and export a new poster from its first frame. The current clip is an AI-generated stand-in (Google Flow).
