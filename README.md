@@ -21,3 +21,10 @@ One-page site for Shvil running coaching. Astro (static) on Cloudflare Workers w
 Worker settings are in `cloudflare.config.ts` (it attaches the worker to shvil.run and www.shvil.run; www redirects to shvil.run). `wrangler.config.ts` only tells the bundler where the static files are (`dist/`).
 
 Why the two-step build: `cf build` expects the @astrojs/cloudflare adapter, which a plain static Astro site doesn't use, so `npm run build` runs Wrangler's Build Output writer after `astro build` instead.
+
+## Photos and endorsements
+
+- **Photos** ("On the trail"): put image files in `src/assets/gallery/` and list them, in order, in `src/data/gallery.ts` with a short description in both languages. The build makes small, fast copies.
+- **Endorsements** ("What runners say"): add them to `src/data/endorsements.ts`. The file shows the format.
+
+For each: 0 items hides the section, 1–3 sit side by side, and 4–10 become a carousel with arrows (swipe on phones). Only the first 10 are used. The three photos there now are placeholders.

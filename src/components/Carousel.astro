@@ -1,0 +1,75 @@
+---
+// A row of items that becomes a scrollable carousel with arrows when there
+// are 4 or more. Items go in the slot as <li> elements. Works in both
+// reading directions; on phones you can always swipe.
+interface Props { label: string; count: number; prev: string; next: string }
+const { label, count, prev, next } = Astro.props;
+const arrows = count >= 4;
+---
+<div class="carousel" data-arrows={arrows ? '' : undefined}>
+  <ul class="track" tabindex={arrows ? 0 : undefined} aria-label={label}>
+    <slot />
+  </ul>
+  {arrows && (
+    <div class="arrows">
+      <button type="button" class="arrow prev" aria-label={prev}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="arrow next" aria-label={next}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  )}
+</div>
+
+<style>
+  .track {
+    --gap: 16px;
+    list-style: none; margin: 0; padding: 0;
+    display: flex; gap: var(--gap);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track > :global(li) { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; min-width: 0; }
+  @media (max-width: 860px) { .track > :global(li) { flex-basis: calc((100% - var(--gap)) / 2); } }
+  @media (max-width: 560px) { .track > :global(li) { flex-basis: 84%; } }
+  .track:focus-visible { outline: 3px solid var(--sunrise); outline-offset: 4px; border-radius: 12px; }
+  @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
+  .arrows { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  .arrow {
+    width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 1.5px solid currentColor;
+    background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  :global([dir='rtl']) .arrow svg { transform: scaleX(-1); }
+  .arrow:hover:not([disabled]) { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .arrow:focus-visible { outline: 3px solid var(--sunrise); outline-offset: 2px; }
+  .arrow[disabled] { opacity: 0.35; cursor: default; }
+</style>
+
+<script>
+  // Arrow buttons move one item at a time; they dim at either end.
+  for (const box of document.querySelectorAll<HTMLElement>('.carousel[data-arrows]')) {
+    const track = box.querySelector('.track') as HTMLElement;
+    const prev = box.querySelector('.prev') as HTMLButtonElement;
+    const next = box.querySelector('.next') as HTMLButtonElement;
+    const rtl = getComputedStyle(track).direction === 'rtl';
+    const step = () => {
+      const item = track.querySelector('li');
+      return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth;
+    };
+    const update = () => {
+      const pos = Math.abs(track.scrollLeft); // negative in right-to-left pages
+      const max = track.scrollWidth - track.clientWidth;
+      prev.disabled = pos < 2;
+      next.disabled = pos > max - 2;
+    };
+    const go = (dir: number) => track.scrollBy({ left: dir * step() * (rtl ? -1 : 1) });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>

@@ -51,6 +51,8 @@ export const t = {
         { big: '35+', name: 'רצי מאסטרס', text: 'רצים ורצות אחרי גיל 35 שרוצים להמשיך להשתפר, עם אימונים שמכבדים את ההתאוששות. אני בן 51, ועדיין רודף אחרי שיאים.' },
       ],
     },
+    gallery: { title: 'על השביל', label: 'תמונות', prev: 'הקודם', next: 'הבא' },
+    voices: { title: 'מה אומרים הרצים', label: 'המלצות', prev: 'הקודמת', next: 'הבאה' },
     how: {
       title: 'איך זה יעבוד',
       human: 'ליווי אמיתי, מאדם אמיתי. אני כותב ומעדכן כל תוכנית בעצמי, לפי איך שהריצות שלכם באמת מרגישות – לא אפליקציה שמייצרת תוכנית אוטומטית.',
@@ -130,6 +132,8 @@ export const t = {
         { big: '35+', name: 'Masters runners', text: 'Running strong after 35, 45 or 55, with training that respects recovery. I’m 51 and still chasing PBs.' },
       ],
     },
+    gallery: { title: 'On the trail', label: 'Photos', prev: 'Previous photo', next: 'Next photo' },
+    voices: { title: 'What runners say', label: 'Endorsements', prev: 'Previous', next: 'Next' },
     how: {
       title: 'How it will work',
       human: 'Real coaching from a real person. I write and adjust every plan myself, based on how your runs actually feel, not an app that generates one for you.',
