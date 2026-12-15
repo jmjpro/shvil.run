@@ -32,3 +32,12 @@ For each: 0 items hides the section, 1–3 sit side by side, and 4–10 become a
 ## Hero video
 
 The hero plays `public/video/hero-av1.mp4` (with `hero-h264.mp4` for browsers without AV1) on screens 761px and wider. Phones, reduced-motion and data-saver visitors see the still image `src/assets/hero/poster.jpg`. To swap the video, keep it short (6–12 s), silent and about 1–3 MB, replace those files with the same names, and export a new poster from its first frame. The current clip is an AI-generated stand-in (Google Flow).
+
+## Automatic deploys
+
+`.github/workflows/deploy.yml` builds the site on every push and pull request, and deploys it to shvil.run when you push to `main` (or press "Run workflow" on the Actions tab). A failed build never deploys. `npm run deploy` still works by hand.
+
+It needs one secret, set up once:
+
+1. Cloudflare dashboard → My Profile → API Tokens → Create Token → the **Edit Cloudflare Workers** template. Limit it to your account and the shvil.run zone.
+2. GitHub → jmjpro/shvil.run → Settings → Secrets and variables → Actions → New repository secret, named `CLOUDFLARE_API_TOKEN`, with the token as its value.
