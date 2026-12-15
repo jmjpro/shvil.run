@@ -1,6 +1,6 @@
 # shvil.run
 
-One-page site for Shvil running coaching. Astro (static) on Cloudflare Workers with static assets.
+One-page site for Shvil running coaching. Astro (static) on Cloudflare Workers with static assets, deployed with the Cloudflare CLI (`cf`).
 
 - Hebrew at `/he/`, English at `/en/`.
 - `/` picks the language in `src/worker.ts`: 1) saved choice (`lang` cookie, set by the language switch), 2) browser language (`Accept-Language`), 3) Hebrew.
@@ -11,8 +11,11 @@ One-page site for Shvil running coaching. Astro (static) on Cloudflare Workers w
 ## Commands
 
     npm install
-    npm run dev       # Astro dev server
-    npm run preview   # build + run the worker locally (wrangler dev)
-    npm run deploy    # build + deploy to Cloudflare (needs `npx wrangler login` once)
+    npm run dev       # Astro dev server (no worker; open /he/ or /en/)
+    npm run preview   # build + run the worker locally
+    npm run build     # astro build, then write Cloudflare Build Output to .cloudflare/output/
+    npm run deploy    # build + `cf deploy --prebuilt` (run `npx cf auth login` once)
 
-`wrangler.jsonc` attaches the worker to shvil.run and www.shvil.run (www redirects to shvil.run).
+Worker settings are in `cloudflare.config.ts` (it attaches the worker to shvil.run and www.shvil.run; www redirects to shvil.run). `wrangler.config.ts` only tells the bundler where the static files are (`dist/`).
+
+Why the two-step build: `cf build` expects the @astrojs/cloudflare adapter, which a plain static Astro site doesn't use, so `npm run build` runs Wrangler's Build Output writer after `astro build` instead.
