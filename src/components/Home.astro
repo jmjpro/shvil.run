@@ -100,8 +100,8 @@ const voices = endorsements.slice(0, 10);
           <h3>{s.story.roadTitle}</h3>
           <p>{s.story.roadText}</p>
           <div class="rows">
-            <div class="row"><span class="lbl">{s.story.from}</span><span class="track"><span class="fill now" style={`width:${pct(103)}%`}></span></span><b dir="ltr">1:43</b></div>
-            <div class="row"><span class="lbl">{s.story.to}</span><span class="track"><span class="fill goal" style={`width:${pct(90)}%`}></span></span><b dir="ltr">1:30</b></div>
+            <div class="row"><span class="lbl">{s.story.from}</span><span class="track"><span class="fill now" style={`width:${pct(103)}%`}></span></span><b dir="ltr">{s.story.fromTime}</b></div>
+            <div class="row"><span class="lbl">{s.story.to}</span><span class="track"><span class="fill goal" style={`width:${pct(90)}%`}></span></span><b dir="ltr">{s.story.toTime}</b></div>
           </div>
         </div>
       </div>
