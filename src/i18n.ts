@@ -20,7 +20,7 @@ export const t = {
       follow: 'לעקוב באינסטגרם',
     },
     story: {
-      title: 'היי, אני ג׳ושוע',
+      title: 'היי, אני יהושע',
       body: [
         'התחלתי לרוץ בתיכון בצפון קליפורניה – ארבע שנים של קרוס־קאנטרי ומסלול. היום אני רץ בגבעות סביב נחל שורק, ובקיץ בהרים של קולורדו.',
         'אני לומד בקורס מדריכי ריצה ארוכה במכון וינגייט, ופותח את Shvil כדי ללוות רצים ורצות בדרך שלהם – בקצב שלהם.',
@@ -65,7 +65,7 @@ export const t = {
       or: 'או לכתוב ישירות ל-',
       mailSubject: 'רשימת המתנה – Shvil',
     },
-    footer: { tagline: 'השביל מתחיל כאן', rights: 'Shvil · ליווי ריצה' },
+    footer: { tagline: 'השביל מתחיל כאן', rights: 'Shvil · ליווי ריצה עם יהושע יעקובסון' },
   },
   en: {
     dir: 'ltr',
@@ -85,7 +85,7 @@ export const t = {
       follow: 'Follow on Instagram',
     },
     story: {
-      title: 'Hi, I’m Joshua',
+      title: 'Hi, I’m Yehoshua',
       body: [
         'I started running in high school in Northern California: four years of cross country and track. Today I run the hills around Nahal Sorek, and in the summer the mountains of Colorado.',
         'I’m training as a long-distance running instructor at the Wingate Institute, and starting Shvil to coach runners on their own path, at their own pace.',
@@ -130,7 +130,7 @@ export const t = {
       or: 'or write directly to ',
       mailSubject: 'Waiting list – Shvil',
     },
-    footer: { tagline: 'The path starts here', rights: 'Shvil · Running coaching' },
+    footer: { tagline: 'The path starts here', rights: 'Shvil · Running coaching with Yehoshua Jacobson' },
   },
 } as const;
 
