@@ -45,7 +45,7 @@ export const t = {
       items: [
         { big: '5K', name: 'המרוץ הראשון', text: 'מתחילים מאפס או חוזרים אחרי הפסקה, ורוצים להגיע לקו הסיום של ה-5 או ה-10 ק"מ הראשונים.' },
         { big: '21.1', name: 'חצי ומרתון', text: 'כבר רצים, ורוצים להתכונן נכון למרוץ, לשפר שיא או לסיים מרתון בלי להישבר.' },
-        { big: 'ULTRA', name: 'שטח והרים', text: 'שבילים, עליות וירידות ומרחקים ארוכים – מהגבעות של השפלה ועד מרוצי אולטרה.' },
+        { big: '42.2+', name: 'שטח והרים', text: 'שבילים, עליות וירידות ומרחקים ארוכים – מהגבעות של השפלה ועד מרוצי אולטרה.' },
         { big: 'נשים', name: 'רצות', text: 'מקום תומך לנשים בכל רמה, כולל אפשרות לקבוצה לנשים בלבד.' },
       ],
     },
@@ -121,7 +121,7 @@ export const t = {
       items: [
         { big: '5K', name: 'Your first race', text: 'Starting from zero or coming back after a break, and aiming for the finish line of your first 5K or 10K.' },
         { big: '21.1', name: 'Half and full marathon', text: 'Already running, and want to train properly for a race, set a new best or finish a marathon strong.' },
-        { big: 'ULTRA', name: 'Trail and mountain', text: 'Trails, climbs and long distances, from the hills of the Shfela to ultra races.' },
+        { big: '42.2+', name: 'Trail and mountain', text: 'Trails, climbs and long distances, from the hills of the Shfela to ultra races.' },
         { big: 'WOMEN', name: 'Women runners', text: 'A supportive place for women at every level, including a women-only group option.' },
       ],
     },
