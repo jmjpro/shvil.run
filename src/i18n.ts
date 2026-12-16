@@ -48,7 +48,7 @@ export const t = {
     who: {
       title: 'למי זה מתאים',
       items: [
-        { big: '5K', name: 'המרוץ הראשון', text: 'מתחילים מאפס או חוזרים אחרי הפסקה, ורוצים להגיע לקו הסיום של ה-5 או ה-10 ק"מ הראשונים.' },
+        { big: '5K', name: 'מהספה ל-5 ק"מ', text: 'מתחילים מאפס או חוזרים אחרי הפסקה, וצועדים מהספה ועד קו הסיום של ה-5 ק"מ הראשונים, בקצב שמתאים לכם.' },
         { big: '10–42.2K', name: 'מ-10 ק"מ ועד מרתון', text: 'כבר רצים, ורוצים להתכונן נכון למרוץ, לשפר שיא או לסיים מרתון בלי להישבר.' },
         { big: 'שטח', name: 'שבילים והרים', text: 'שבילים, עליות וירידות ומרחקים ארוכים – מהגבעות של השפלה ועד מרוצי אולטרה.' },
         { big: 'נשים', name: 'רצות', text: 'מקום תומך לנשים בכל רמה, כולל אפשרות לקבוצה לנשים בלבד.' },
@@ -133,7 +133,7 @@ export const t = {
     who: {
       title: 'Who it’s for',
       items: [
-        { big: '5K', name: 'Your first race', text: 'Starting from zero or coming back after a break, and aiming for the finish line of your first 5K or 10K.' },
+        { big: '5K', name: 'Couch to 5K', text: 'Starting from zero or coming back after a break, and going from the couch to the finish line of your first 5K, at a pace that suits you.' },
         { big: '10–42.2K', name: '10K to marathon', text: 'Already running, and want to train properly for a race, set a new best or finish a marathon strong.' },
         { big: 'OFF-ROAD', name: 'Trail and mountain', text: 'Trails, climbs and long distances, from the hills of the Shfela to ultra races.' },
         { big: 'WOMEN', name: 'Women runners', text: 'A supportive place for women at every level, including a women-only group option.' },
