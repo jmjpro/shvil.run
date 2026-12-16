@@ -4,7 +4,8 @@
 //   (Accept-Language), 3) Hebrew.
 // - POST /api/waitlist saves a waiting-list sign-up (KV), at most 5 a minute
 //   from one IP address (SIGNUP_LIMIT).
-// - /admin lists the sign-ups (and /admin/waitlist.csv downloads them), only for
+// - /admin lists the sign-ups (and /admin/waitlist.csv downloads them; a
+//   POST to /admin/delete removes one), only for
 //   people signed in through Cloudflare Access. Until ACCESS_TEAM_DOMAIN and
 //   ACCESS_AUD are set, /admin answers 404.
 // - Everything else is served from the static build.
@@ -22,6 +23,7 @@ interface Signup { name: string; email: string; goal: string; lang: string; at: 
 interface KVNamespace {
   get(key: string): Promise<string | null>;
   put(key: string, value: string, opts?: { metadata?: unknown }): Promise<void>;
+  delete(key: string): Promise<void>;
   list(opts?: { prefix?: string; cursor?: string }): Promise<{
     keys: { name: string; metadata?: unknown }[];
     list_complete: boolean;
@@ -171,8 +173,20 @@ const csvCell = (v: unknown) => { const s = String(v ?? ''); return /[",\n]|^[=+
 async function admin(request: Request, env: Env, url: URL): Promise<Response> {
   const user = await accessUser(request, env);
   if (!user) return new Response('Not found', { status: 404 });
-  const list = env.WAITLIST ? await allSignups(env.WAITLIST) : [];
   const noStore = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
+
+  // Delete one sign-up. Only a POST from the admin page itself (same origin).
+  if (url.pathname === '/admin/delete') {
+    if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: noStore });
+    if (request.headers.get('Origin') !== url.origin) return new Response('Forbidden', { status: 403, headers: noStore });
+    const email = clean((await request.formData()).get('email'), 200).toLowerCase();
+    if (email && env.WAITLIST) await env.WAITLIST.delete(`signup:${email}`);
+    return new Response(null, { status: 303, headers: { ...noStore, Location: `/admin/?deleted=${encodeURIComponent(email)}` } });
+  }
+
+  // KV's list can lag a deletion by up to a minute, so leave out the one just deleted.
+  const deleted = (url.searchParams.get('deleted') || '').toLowerCase();
+  const list = (env.WAITLIST ? await allSignups(env.WAITLIST) : []).filter((s) => !deleted || s.email !== deleted);
 
   if (url.pathname === '/admin/waitlist.csv') {
     const rows = [['Signed up (UTC)', 'Name', 'Email', 'Goal', 'Language', 'Country'],
@@ -198,15 +212,25 @@ h1{font-size:32px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 24px}
 a.btn{background:#B5481F;color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:10px 18px}
 .scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:start;padding:10px 14px;border-bottom:1px solid var(--line)}
-th{font-size:13px;color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}td.he{direction:rtl;text-align:right}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.act{text-align:end;width:1%}form{margin:0}
+button.del{font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:light-dark(#9A3412,#F4A37F);background:none;border:1px solid currentColor;border-radius:999px;padding:4px 12px}
+button.del:hover{background:light-dark(#FDEBE3,#3A2A24)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:20px}tr:last-child td{border-bottom:0}td.he{direction:rtl;text-align:right}
 .empty{padding:32px;text-align:center;color:var(--muted)}
 </style></head><body><main>
 <h1>Waiting list</h1><p class="sub">${list.length} ${list.length === 1 ? 'person' : 'people'} · signed in as ${esc(user)}</p>
+${deleted ? `<p class="note" role="status">Deleted ${esc(deleted)}.</p>` : ''}
 <div class="row"><a class="btn" href="/admin/waitlist.csv">Download CSV</a>${byGoal.map(([g, n]) => `<span class="pill">${esc(g)}: ${n}</span>`).join('')}</div>
-<div class="scroll">${list.length ? `<table><thead><tr><th>Signed up</th><th>Name</th><th>Email</th><th>Goal</th><th>Lang</th><th>Country</th></tr></thead><tbody>
-${list.map((s) => `<tr><td>${esc(fmt(s.at))}</td><td${/[֐-׿]/.test(s.name) ? ' class="he"' : ''}>${esc(s.name)}</td><td><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></td><td>${esc(s.goal)}</td><td>${esc(s.lang)}</td><td>${esc(s.country ?? '')}</td></tr>`).join('')}
+<div class="scroll">${list.length ? `<table><thead><tr><th>Signed up</th><th>Name</th><th>Email</th><th>Goal</th><th>Lang</th><th>Country</th><th><span hidden>Delete</span></th></tr></thead><tbody>
+${list.map((s) => `<tr><td>${esc(fmt(s.at))}</td><td${/[֐-׿]/.test(s.name) ? ' class="he"' : ''}>${esc(s.name)}</td><td><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></td><td>${esc(s.goal)}</td><td>${esc(s.lang)}</td><td>${esc(s.country ?? '')}</td><td class="act"><form method="post" action="/admin/delete" data-who="${esc(`${s.name} (${s.email})`)}"><input type="hidden" name="email" value="${esc(s.email)}"><button class="del" type="submit">Delete</button></form></td></tr>`).join('')}
 </tbody></table>` : '<p class="empty">No sign-ups yet.</p>'}</div>
-</main></body></html>`;
+</main><script>
+document.addEventListener('submit', (e) => {
+  const f = e.target;
+  if (f.dataset.who && !confirm('Delete ' + f.dataset.who + ' from the waiting list? This can\u2019t be undone.')) e.preventDefault();
+});
+</script></body></html>`;
   return new Response(html, { headers: { ...noStore, 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
