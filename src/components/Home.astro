@@ -1,4 +1,5 @@
 ---
+import badge from './badge.svg?raw';
 import ig from './instagram.svg?raw';
 import { Image } from 'astro:assets';
 import poster from '../assets/hero/poster.jpg';
@@ -203,12 +204,17 @@ const voices = endorsements.slice(0, 10);
 
 <footer class="foot">
   <div class="wrap foot-grid">
-    <div class="brand"><img src="/favicon.svg" alt="" width="40" height="40" /><span>{s.footer.tagline}</span></div>
-    <div class="foot-links">
-      <a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a>
-      <a class="ig-link" href={INSTAGRAM} aria-label={s.hero.igLabel} title={s.hero.igLabel}><span class="ico-ig" set:html={ig} /></a>
+    <div class="sign">
+      <div class="foot-badge" role="img" aria-label={s.badgeLabel} set:html={badge} />
+      <p class="sign-line">{s.footer.tagline}</p>
     </div>
-    <p class="small">© {new Date().getFullYear()} {s.footer.rights}</p>
+    <div class="foot-row">
+      <p class="small">© {new Date().getFullYear()} {s.footer.rights}</p>
+      <div class="foot-links">
+        <a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a>
+        <a class="ig-link" href={INSTAGRAM} aria-label={s.hero.igLabel} title={s.hero.igLabel}><span class="ico-ig" set:html={ig} /></a>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -368,12 +374,16 @@ const voices = endorsements.slice(0, 10);
   form [hidden] { display: none !important; }
   @media (max-width: 760px) { .join-grid { grid-template-columns: 1fr; } }
 
-  .foot { padding-block: 24px; border-top: 1px solid var(--line); }
-  .foot-grid { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between; }
-  .foot .brand { font-size: 1.375rem; }
+  .foot { padding-block: clamp(40px, 6vw, 64px) 24px; border-top: 1px solid var(--line); }
+  .foot-grid { display: grid; gap: 32px; }
+  .sign { display: flex; align-items: center; gap: clamp(20px, 4vw, 40px); }
+  .foot-badge { width: clamp(112px, 14vw, 160px); flex: none; }
+  .foot-badge :global(svg) { display: block; width: 100%; height: auto; }
+  .sign-line { margin: 0; font: 400 clamp(1.75rem, 4vw, 2.75rem)/1.1 var(--display); color: var(--ink); }
+  .foot-row { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; }
   .foot-links { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; }
   .small { margin: 0; font-size: 0.875rem; color: var(--muted); }
-  .foot-links { order: 3; }
+  @media (max-width: 420px) { .sign { flex-direction: column; text-align: center; } }
 </style>
 
 <script>
