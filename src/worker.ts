@@ -160,10 +160,22 @@ const confirmText: Record<Lang, { subject: string; lines: (name: string) => stri
   },
 };
 
-function emailHtml(lines: string[], lang: Lang) {
+// Images live in public/email/ so mail apps can load them from shvil.run.
+const IMG = 'https://shvil.run/email';
+const SIGNATURE: Record<Lang, { src: string; w: number; h: number; alt: string }> = {
+  en: { src: `${IMG}/signature-en.png`, w: 174, h: 57, alt: 'Yehoshua' },
+  he: { src: `${IMG}/signature-he.png`, w: 94, h: 66, alt: 'יהושע' },
+};
+
+// The signature line ("Yehoshua") is shown as the handwritten image; the plain-text
+// version of the email keeps it as text.
+function emailHtml(lines: string[], lang: Lang, signature = false) {
   const dir = lang === 'he' ? 'rtl' : 'ltr';
-  const body = lines.map((l) => `<p style="margin:0 0 14px">${esc(l)}</p>`).join('');
-  return `<!doctype html><html lang="${lang}" dir="${dir}"><body style="margin:0;background:#F6F1E7"><div dir="${dir}" style="max-width:520px;margin:0 auto;padding:28px 24px;font:16px/1.5 Arial,sans-serif;color:#1E2320;text-align:${dir === 'rtl' ? 'right' : 'left'}"><p style="margin:0 0 20px;font-weight:700;color:#B5481F;letter-spacing:.06em">SHVIL · RUNNING</p>${body}</div></body></html>`;
+  const sig = SIGNATURE[lang];
+  const body = lines.map((l) => signature && l === sig.alt
+    ? `<p style="margin:4px 0 14px"><img src="${sig.src}" width="${sig.w}" height="${sig.h}" alt="${esc(sig.alt)}" style="display:block;border:0"></p>`
+    : `<p style="margin:0 0 14px">${esc(l)}</p>`).join('');
+  return `<!doctype html><html lang="${lang}" dir="${dir}"><body style="margin:0;background:#F6F1E7"><div dir="${dir}" style="max-width:520px;margin:0 auto;padding:28px 24px;font:16px/1.5 Arial,sans-serif;color:#1E2320;text-align:${dir === 'rtl' ? 'right' : 'left'}"><p style="margin:0 0 24px;text-align:center"><a href="https://shvil.run/"><img src="${IMG}/badge.png" width="120" height="120" alt="Shvil · Running" style="display:inline-block;border:0"></a></p>${body}</div></body></html>`;
 }
 
 async function signupEmails(s: Signup, env: Env) {
@@ -172,7 +184,7 @@ async function signupEmails(s: Signup, env: Env) {
   // 1. Confirmation to the person who signed up, in their language.
   const c = confirmText[s.lang === 'en' ? 'en' : 'he'];
   const lines = c.lines(s.name);
-  const confirm = { subject: c.subject, text: lines.join('\n\n'), html: emailHtml(lines, s.lang === 'en' ? 'en' : 'he') };
+  const confirm = { subject: c.subject, text: lines.join('\n\n'), html: emailHtml(lines, s.lang === 'en' ? 'en' : 'he', true) };
   if (env.RESEND_API_KEY) {
     sends.push(fetch('https://api.resend.com/emails', {
       method: 'POST',
