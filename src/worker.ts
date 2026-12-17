@@ -16,7 +16,13 @@ interface Env {
   SIGNUP_LIMIT?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
   ACCESS_TEAM_DOMAIN?: string; // e.g. "yourteam.cloudflareaccess.com"
   ACCESS_AUD?: string; // the Access application's Audience (AUD) tag
+  // Emails on each new sign-up (see README, "Sign-up emails"):
+  EMAIL?: { send(msg: Record<string, unknown>): Promise<unknown> }; // Cloudflare, to verified addresses only
+  NOTIFY_TO?: string; // the owner's address for "new sign-up" notices
+  RESEND_API_KEY?: string; // secret; Resend sends the confirmation to the person who signed up
 }
+
+interface Ctx { waitUntil(p: Promise<unknown>): void }
 
 // Minimal KV types so the worker doesn't need extra type packages.
 interface Signup { name: string; email: string; goal: string; lang: string; at: string; country: string | null }
@@ -66,7 +72,7 @@ const json = (status: number, body: unknown) =>
 const clean = (v: unknown, max: number) =>
   typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '';
 
-async function waitlist(request: Request, env: Env): Promise<Response> {
+async function waitlist(request: Request, env: Env, ctx: Ctx): Promise<Response> {
   if (request.method !== 'POST') return json(405, { ok: false, error: 'method' });
 
   // Only accept posts from our own pages.
@@ -110,13 +116,91 @@ async function waitlist(request: Request, env: Env): Promise<Response> {
   };
 
   if (!env.WAITLIST) return json(500, { ok: false, error: 'unavailable' });
+  let isNew = true;
   try {
+    isNew = (await env.WAITLIST.get(`signup:${email}`)) === null;
     await env.WAITLIST.put(`signup:${email}`, JSON.stringify(entry), { metadata: entry });
   } catch (e) {
     console.error('waitlist: KV write failed', e);
     return json(500, { ok: false, error: 'unavailable' });
   }
+  // Emails go out after the reply, so a slow or failed email never blocks the sign-up.
+  // Someone who signs up again with the same address gets no second round.
+  if (isNew) ctx.waitUntil(signupEmails(entry, env));
   return json(200, { ok: true });
+}
+
+// --- Sign-up emails -------------------------------------------------------
+
+const FROM = { email: 'run@shvil.run', name: 'Shvil' };
+const FROM_LINE = 'Shvil <run@shvil.run>';
+
+const confirmText: Record<Lang, { subject: string; lines: (name: string) => string[] }> = {
+  en: {
+    subject: 'You’re on the Shvil waiting list',
+    lines: (name) => [
+      `Hi ${name},`,
+      'Thanks for joining the Shvil waiting list. Coaching opens in June 2027.',
+      'Programs and prices will be published before then, and you’ll hear first, with 20% off as a founding runner.',
+      'Questions in the meantime? Just reply to this email.',
+      'Yehoshua',
+      'shvil.run · instagram.com/shvil.run',
+    ],
+  },
+  he: {
+    subject: 'נרשמת לרשימת ההמתנה של Shvil',
+    lines: (name) => [
+      `היי ${name},`,
+      'תודה שנרשמת לרשימת ההמתנה של Shvil. הליווי נפתח ביוני 2027.',
+      'התוכניות והמחירים יפורסמו לפני כן, ואת/ה תשמע/י ראשון/ה, עם 20% הנחת מייסדים.',
+      'שאלות בינתיים? פשוט עונים למייל הזה.',
+      'יהושע',
+      'shvil.run · instagram.com/shvil.run',
+    ],
+  },
+};
+
+function emailHtml(lines: string[], lang: Lang) {
+  const dir = lang === 'he' ? 'rtl' : 'ltr';
+  const body = lines.map((l) => `<p style="margin:0 0 14px">${esc(l)}</p>`).join('');
+  return `<!doctype html><html lang="${lang}" dir="${dir}"><body style="margin:0;background:#F6F1E7"><div dir="${dir}" style="max-width:520px;margin:0 auto;padding:28px 24px;font:16px/1.5 Arial,sans-serif;color:#1E2320;text-align:${dir === 'rtl' ? 'right' : 'left'}"><p style="margin:0 0 20px;font-weight:700;color:#B5481F;letter-spacing:.06em">SHVIL · RUNNING</p>${body}</div></body></html>`;
+}
+
+async function signupEmails(s: Signup, env: Env) {
+  const sends: Promise<unknown>[] = [];
+
+  // 1. Confirmation to the person who signed up, in their language.
+  const c = confirmText[s.lang === 'en' ? 'en' : 'he'];
+  const lines = c.lines(s.name);
+  const confirm = { subject: c.subject, text: lines.join('\n\n'), html: emailHtml(lines, s.lang === 'en' ? 'en' : 'he') };
+  if (env.RESEND_API_KEY) {
+    sends.push(fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: FROM_LINE, to: [s.email], reply_to: FROM.email, ...confirm }),
+    }).then(async (r) => { if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`); }));
+  } else if (env.EMAIL) {
+    // Without Resend, Cloudflare can only deliver to verified addresses (such as the owner's own).
+    sends.push(env.EMAIL.send({ from: FROM, to: s.email, replyTo: FROM.email, ...confirm }));
+  }
+
+  // 2. Notice to the owner.
+  if (env.EMAIL && env.NOTIFY_TO) {
+    const facts = [
+      `Name: ${s.name}`, `Email: ${s.email}`, `Goal: ${s.goal}`,
+      `Language: ${s.lang}`, `Country: ${s.country ?? '?'}`, `Time: ${s.at}`,
+      'All sign-ups: https://shvil.run/admin/',
+    ];
+    sends.push(env.EMAIL.send({
+      from: FROM, to: env.NOTIFY_TO, replyTo: s.email,
+      subject: `New waiting-list sign-up: ${s.name}`,
+      text: facts.join('\n'), html: emailHtml(facts, 'en'),
+    }));
+  }
+
+  for (const r of await Promise.allSettled(sends)) {
+    if (r.status === 'rejected') console.error('waitlist: email failed', r.reason);
+  }
 }
 
 // ---------- admin (Cloudflare Access) ----------
@@ -235,7 +319,7 @@ document.addEventListener('submit', (e) => {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.hostname === 'www.shvil.run') {
@@ -243,7 +327,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    if (url.pathname === '/api/waitlist') return waitlist(request, env);
+    if (url.pathname === '/api/waitlist') return waitlist(request, env, ctx);
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return admin(request, env, url);
 
     if (url.pathname === '/') {

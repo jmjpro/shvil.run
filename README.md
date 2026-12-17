@@ -22,6 +22,15 @@ Worker settings are in `cloudflare.config.ts` (it attaches the worker to shvil.r
 
 Why the two-step build: `cf build` expects the @astrojs/cloudflare adapter, which a plain static Astro site doesn't use, so `npm run build` runs Wrangler's Build Output writer after `astro build` instead.
 
+## Sign-up emails
+
+Each new sign-up sends two emails, after the sign-up is saved (a failed email never loses a sign-up):
+
+- **To you** (`NOTIFY_TO` in `cloudflare.config.ts`): name, email, goal, language, country and time. Sent by Cloudflare from run@shvil.run, free, because your address is a verified Email Routing destination. Reply goes to the runner.
+- **To the runner**, in their language: a thank-you with what happens next. Sent by Resend once the `RESEND_API_KEY` secret is set (Cloudflare dashboard → Workers → shvil → Settings → Variables and Secrets → Add → Secret), and shvil.run is verified in Resend. Until then it only reaches verified addresses, such as your own.
+
+Signing up again with the same address updates the entry but sends nothing.
+
 ## Photos and endorsements
 
 - **Photos** ("On the trail"): put image files in `src/assets/gallery/` and list them, in order, in `src/data/gallery.ts` with a short description in both languages. The build makes small, fast copies.
