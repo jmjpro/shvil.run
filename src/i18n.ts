@@ -59,7 +59,7 @@ export const t = {
     voices: { title: 'מה אומרים הרצים', label: 'המלצות', prev: 'הקודמת', next: 'הבאה', sample: 'דוגמה' },
     how: {
       title: 'איך זה יעבוד',
-      human: 'ליווי אמיתי, מאדם אמיתי. אני כותב ומעדכן כל תוכנית בעצמי, לפי איך שהריצות שלכם באמת מרגישות – לא אפליקציה שמייצרת תוכנית אוטומטית.',
+      human: 'ליווי אמיתי, מאדם אמיתי. אני כותב ומעדכן כל תוכנית בעצמי, לפי איך שהריצות שלכם באמת מרגישות. אפליקציה יכולה לייצר תוכנית, אבל היא לא בהכרח מתאימה לכם, והיא לא יכולה להתחבר ולהסתגל לכל הניואנסים כמו מאמן אישי.',
       note: 'התוכניות והמחירים יפורסמו לקראת יוני 2027. מי שברשימת ההמתנה ישמע ראשון – ויקבל 20% הנחת מייסדים.',
       items: [
         { name: 'Shvil Online', text: 'תוכנית אישית שמתעדכנת כל שבוע, משוב על הריצות מ-Strava או Garmin, וזמינות בוואטסאפ.' },
@@ -144,7 +144,7 @@ export const t = {
     voices: { title: 'What runners say', label: 'Endorsements', prev: 'Previous', next: 'Next', sample: 'Sample' },
     how: {
       title: 'How it’ll work',
-      human: 'Real coaching from a real person. I write and adjust every plan myself, based on how your runs actually feel, not an app that generates one for you.',
+      human: 'Real coaching from a real person. I write and adjust every plan myself, based on how your runs actually feel. An app can generate a plan, but it might not be right for you, and it can’t relate and adapt to all the nuances that a personal coach can.',
       note: 'Programs and prices will be published ahead of June 2027. People on the waiting list hear first, and get 20% off as founding runners.',
       items: [
         { name: 'Shvil Online', text: 'A personal plan updated every week, feedback on your runs from Strava or Garmin, and WhatsApp support.' },
