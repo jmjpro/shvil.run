@@ -11,7 +11,7 @@ secrets in Cloudflare, never in this repository.
 
 | Network | What it checks | Needs |
 | --- | --- | --- |
-| Instagram | Comments and replies on the 10 newest posts, DMs | A professional (business or creator) account, `IG_TOKEN` |
+| Instagram | Comments and replies on the 10 newest posts, DMs | A professional account (@shvil.run is one), `IG_TOKEN` |
 | Facebook Page | Comments and replies on the 15 newest posts, Messenger | A Facebook **Page** (not a personal profile), `FB_PAGE_TOKEN`, `FB_PAGE_ID` |
 | Threads | Replies on the 10 newest posts | `THREADS_TOKEN` |
 | YouTube | Comments on the 10 newest videos and Shorts | `YT_API_KEY`, `YT_CHANNEL_ID` |
@@ -44,12 +44,18 @@ because a deploy replaces variables set in the dashboard.
 One app at developers.facebook.com covers all three. It only reads your own
 accounts, which works in Development mode, so it doesn't need Meta's app review.
 
-1. Create an app with a Business portfolio of your own, or none.
-2. Add the use case **Instagram API with Instagram Login**. Under its API setup,
-   add @shvil.run (it must be a professional account), then **Generate token**
-   and log in as @shvil.run. The token it shows is long-lived (60 days) and
-   includes `instagram_business_basic`, `instagram_business_manage_comments` and
-   `instagram_business_manage_messages`. Save it as the secret `IG_TOKEN`.
+1. The app is **Shvil Alerts** (ID 2425941884845784), owned by the **Shvil**
+   business portfolio, with the use cases "Manage messaging & content on
+   Instagram" and "Access the Threads API". @shvil.run is its Instagram tester
+   and Threads tester.
+2. Instagram: new apps get **API setup with Unified login** (the older
+   "Instagram login" setup isn't offered any more). Under it, the configuration
+   "Instagram API (Unified Login)" issues a system-user token that never expires.
+   In **Generate access tokens**, add @shvil.run and generate a token; it needs
+   `instagram_basic`, `instagram_manage_comments` and `instagram_manage_messages`
+   (the ads permissions in the template aren't used). Save it as `IG_TOKEN`.
+   The Worker finds the account itself; if it can't, put the Instagram account
+   ID in `IG_USER_ID` under `[vars]`.
 3. Add the use case **Access the Threads API**. Add @shvil.run as a Threads tester
    (App roles), accept the invite in Threads (Settings → Account → Website
    permissions → Invites), then generate a token with `threads_basic` and
@@ -63,8 +69,8 @@ accounts, which works in Development mode, so it doesn't need Meta's app review.
    and save the Page's `access_token` as `FB_PAGE_TOKEN`. Put the Page `id` in
    `FB_PAGE_ID`.
 
-The Worker renews the Instagram and Threads tokens about once a week, so they
-don't run out. If you ever generate a new one, just replace the secret: the Worker
+The Instagram token never expires. The Worker renews the Threads token about once a week, so it
+doesn't run out. If you ever generate a new token, just replace the secret: the Worker
 notices and switches to it.
 
 ## YouTube (once there's a Shvil channel)

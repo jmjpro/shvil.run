@@ -128,3 +128,25 @@ assert(a.started.length === 2 && sent.length === 1, "with two networks set, both
 env2.YT_API_KEY = "YTKEY";
 const b = await run(env2);
 assert(b.started.join() === "YouTube" && b.fresh === 0 && sent.at(-1).subject === "[Shvil alerts] now checking YouTube", "YouTube added later: its existing comments aren't emailed");
+
+// Unified login: a system-user token ("EAA…") on graph.facebook.com, no renewal.
+{
+  const base = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    url = String(url);
+    const j = (o) => new Response(JSON.stringify(o), { status: 200 });
+    if (url.includes("graph.facebook.com") && url.includes("/me/assigned_instagram_accounts")) return j({ data: [{ id: "17841", username: "shvil.run" }] });
+    if (url.includes("graph.facebook.com") && url.includes("/17841/media")) return j({ data: [{ id: "um1", caption: "Trail run", permalink: "https://www.instagram.com/p/u1/" }] });
+    if (url.includes("graph.facebook.com") && url.includes("/um1/comments")) return j({ data: [{ id: "uc1", text: "Where is this trail?", username: "tali" }] });
+    if (url.includes("graph.facebook.com") && url.includes("/17841/conversations")) return j({ data: [{ id: "ucv", messages: { data: [{ id: "udm", message: "Hi coach", from: { username: "ron" } }] } }] });
+    return base(url);
+  };
+  const env3 = { DB: fakeD1(), GRAPH_VERSION: "v27.0", ALERT_TO: "me@example.com", ALERT_FROM: "a@example.com", EMAIL: { send: async (m) => sent.push(m) }, IG_TOKEN: "EAAtest" };
+  calls.length = 0;
+  const u1 = await run(env3);
+  assert(u1.started.join() === "Instagram" && u1.quiet === 2 && u1.errors.length === 0, `Unified login token reads comments and DMs on graph.facebook.com (${JSON.stringify(u1)})`);
+  env3.DB.kv.set("refreshed:instagram", new Date(Date.now() - 30 * 86400000).toISOString());
+  await run(env3);
+  assert(!calls.some((u) => u.includes("refresh_access_token")), "a system-user token is never renewed");
+  globalThis.fetch = base;
+}
