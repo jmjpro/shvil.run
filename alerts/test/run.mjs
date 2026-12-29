@@ -164,3 +164,20 @@ assert(b.started.join() === "YouTube" && b.fresh === 0 && sent.at(-1).subject ==
   assert(y.errors.length === 0 && y.started.join() === "YouTube", "a YouTube channel with no videos yet starts without an error");
   globalThis.fetch = base;
 }
+
+// Facebook without FB_PAGE_ID or Messenger permission: finds its Page, still reads comments.
+{
+  const base = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    url = String(url);
+    const j = (o, s = 200) => new Response(JSON.stringify(o), { status: s });
+    if (url.includes("graph.facebook.com") && url.includes("/me?fields=id")) return j({ id: "PG9" });
+    if (url.includes("graph.facebook.com") && url.includes("/PG9/posts")) return j({ data: [{ id: "p9", message: "Hello", comments: { data: [{ id: "fc9", message: "Nice page", from: { id: "u1", name: "Dina" } }] } }] });
+    if (url.includes("graph.facebook.com") && url.includes("/PG9/conversations")) return j({ error: { message: "(#200) Requires pages_messaging permission to manage the object" } }, 400);
+    return base(url);
+  };
+  const env5 = { DB: fakeD1(), ALERT_TO: "me@example.com", ALERT_FROM: "a@example.com", EMAIL: { send: async (m) => sent.push(m) }, FB_PAGE_TOKEN: "EAApage" };
+  const f = await run(env5);
+  assert(f.errors.length === 0 && f.started.join() === "Facebook" && f.quiet === 1, `Facebook works without FB_PAGE_ID or pages_messaging (${JSON.stringify(f)})`);
+  globalThis.fetch = base;
+}

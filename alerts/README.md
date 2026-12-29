@@ -12,7 +12,7 @@ secrets in Cloudflare, never in this repository.
 | Network | What it checks | Needs |
 | --- | --- | --- |
 | Instagram | Comments and replies on the 10 newest posts, DMs | A professional account (@shvil.run is one), `IG_TOKEN` |
-| Facebook Page | Comments and replies on the 15 newest posts, Messenger | A Facebook **Page** (not a personal profile), `FB_PAGE_TOKEN`, `FB_PAGE_ID` |
+| Facebook Page | Comments and replies on the 15 newest posts (Messenger too, with `pages_messaging`) | `FB_PAGE_TOKEN` for the Shvil Running Page |
 | Threads | Replies on the 10 newest posts | `THREADS_TOKEN` |
 | YouTube | Comments on the 10 newest videos and Shorts | `YT_API_KEY`, `YT_CHANNEL_ID` |
 
@@ -61,13 +61,17 @@ accounts, which works in Development mode, so it doesn't need Meta's app review.
    permissions → Invites), then generate a token with `threads_basic` and
    `threads_read_replies` and exchange it for a long-lived one. Save it as
    `THREADS_TOKEN`.
-4. Facebook only works with a Facebook Page. Shvil posts on a personal profile
-   for now, and Meta's API can't read a personal profile's comments, so leave this
-   out until there's a Shvil Page. Then: in the Graph API Explorer get a User token
-   with `pages_show_list`, `pages_read_engagement`, `pages_read_user_content` and
-   `pages_messaging`, extend it in the Access Token Debugger, call `me/accounts`,
-   and save the Page's `access_token` as `FB_PAGE_TOKEN`. Put the Page `id` in
-   `FB_PAGE_ID`.
+4. Facebook: the Page is **Shvil Running** (facebook.com/shvil.run), and the app has
+   the "Manage everything on your Page" use case with `pages_show_list`,
+   `pages_read_engagement` and `pages_read_user_content`. To make the token: in the
+   [Graph API Explorer](https://developers.facebook.com/tools/explorer/) pick the
+   Shvil Alerts app, choose **Get User Access Token** with those three
+   permissions, then open the [Access Token Debugger](https://developers.facebook.com/tools/debug/accesstoken/),
+   paste it and click **Extend Access Token**. Back in the Explorer, paste the
+   extended token, run `me/accounts`, and copy the `access_token` shown for
+   Shvil Running. Save it as `FB_PAGE_TOKEN`. A Page token made this way doesn't
+   expire. Messenger messages also need `pages_messaging`, from the Messenger use
+   case; without it the Worker checks comments only.
 
 The Instagram token never expires. The Worker renews the Threads token about once a week, so it
 doesn't run out. If you ever generate a new token, just replace the secret: the Worker
