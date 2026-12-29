@@ -58,6 +58,8 @@ export async function run(env) {
   // Mark seen only after the email went out, so nothing is lost if sending fails.
   await markSeen(env.DB, fresh);
   console.log(`checked ${checked} network(s): ${fresh.length} new, ${started.length} started, ${errors.length} error(s)`);
+  // Keep the last run's outcome (no message text, tokens already blanked) for troubleshooting.
+  await kvSet(env.DB, "last_run", JSON.stringify({ at: new Date().toISOString(), checked, fresh: fresh.length, started, errors }));
   return { checked, fresh: fresh.length, started, quiet, errors };
 }
 
