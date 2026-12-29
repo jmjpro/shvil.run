@@ -34,7 +34,8 @@ emailed after that. This also applies to a network you add later.
 
 Tokens are secrets. Add each one in the Cloudflare dashboard: **Workers & Pages →
 shvil-alerts → Settings → Variables and Secrets → Add**, type **Secret**, then
-**Deploy**. Don't paste tokens into chats, files or commits.
+**Deploy**. Don't paste tokens into chats, files or commits. Choose **Secret**, not **Text**: a Text value is plain configuration and,
+without `keep_vars`, the next GitHub deploy would remove it.
 
 Plain IDs (`FB_PAGE_ID`, `YT_CHANNEL_ID`) go in `wrangler.toml` under `[vars]`,
 because a deploy replaces variables set in the dashboard.
