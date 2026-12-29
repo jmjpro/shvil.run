@@ -72,8 +72,6 @@ const preload = lang === 'he' ? [secularHe, heeboHe] : [secularLa, heeboLa];
       .wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     </style>
-    <!-- Metricool visit stats (shown next to the social accounts in Metricool) -->
-    <script is:inline>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"3885211439ed47f4a2f2910857a11dd7"})});</script>
   </head>
   <body>
     <slot />
