@@ -1,0 +1,96 @@
+# Shvil alerts
+
+A small Cloudflare Worker, `shvil-alerts`, separate from the shvil.run site. Every
+30 minutes it checks Shvil's Instagram, Facebook Page, Threads and YouTube and
+emails one digest to jmjpro@gmail.com when someone comments, replies or sends a
+message. LinkedIn and X send their own emails. A scheduled task in Claude can then
+read all of these in Gmail twice a day and say what needs a reply.
+
+It runs on Cloudflare's free plan and the networks' free APIs. Tokens are kept as
+secrets in Cloudflare, never in this repository.
+
+| Network | What it checks | Needs |
+| --- | --- | --- |
+| Instagram | Comments and replies on the 10 newest posts, DMs | A professional (business or creator) account, `IG_TOKEN` |
+| Facebook Page | Comments and replies on the 15 newest posts, Messenger | A Facebook **Page** (not a personal profile), `FB_PAGE_TOKEN`, `FB_PAGE_ID` |
+| Threads | Replies on the 10 newest posts | `THREADS_TOKEN` |
+| YouTube | Comments on the 10 newest videos and Shorts | `YT_API_KEY`, `YT_CHANNEL_ID` |
+
+A network with no token or ID is skipped. Your own comments and replies are left
+out. The first time a network works, everything already there is marked as seen
+and you get one `[Shvil alerts] now checking …` email, so only new things are
+emailed after that. This also applies to a network you add later.
+
+## What's already set up
+
+- The D1 database `shvil-alerts` (tables from `schema.sql`), its ID in `wrangler.toml`.
+- Email through Cloudflare Email Service from `run@shvil.run`, the same sender as
+  the site's notices. It can only deliver to verified addresses, which your Gmail is.
+- Automatic deploys: `.github/workflows/alerts.yml` tests and deploys this folder on
+  every push to `main` that changes it, using the `CLOUDFLARE_API_TOKEN` repository
+  secret. The site's own deploy ignores changes here, and this one never touches the site.
+
+## Adding a token
+
+Tokens are secrets. Add each one in the Cloudflare dashboard: **Workers & Pages →
+shvil-alerts → Settings → Variables and Secrets → Add**, type **Secret**, then
+**Deploy**. Don't paste tokens into chats, files or commits.
+
+Plain IDs (`FB_PAGE_ID`, `YT_CHANNEL_ID`) go in `wrangler.toml` under `[vars]`,
+because a deploy replaces variables set in the dashboard.
+
+## Meta app (Instagram, Threads, Facebook)
+
+One app at developers.facebook.com covers all three. It only reads your own
+accounts, which works in Development mode, so it doesn't need Meta's app review.
+
+1. Create an app with a Business portfolio of your own, or none.
+2. Add the use case **Instagram API with Instagram Login**. Under its API setup,
+   add @shvil.run (it must be a professional account), then **Generate token**
+   and log in as @shvil.run. The token it shows is long-lived (60 days) and
+   includes `instagram_business_basic`, `instagram_business_manage_comments` and
+   `instagram_business_manage_messages`. Save it as the secret `IG_TOKEN`.
+3. Add the use case **Access the Threads API**. Add @shvil.run as a Threads tester
+   (App roles), accept the invite in Threads (Settings → Account → Website
+   permissions → Invites), then generate a token with `threads_basic` and
+   `threads_read_replies` and exchange it for a long-lived one. Save it as
+   `THREADS_TOKEN`.
+4. Facebook only works with a Facebook Page. Shvil posts on a personal profile
+   for now, and Meta's API can't read a personal profile's comments, so leave this
+   out until there's a Shvil Page. Then: in the Graph API Explorer get a User token
+   with `pages_show_list`, `pages_read_engagement`, `pages_read_user_content` and
+   `pages_messaging`, extend it in the Access Token Debugger, call `me/accounts`,
+   and save the Page's `access_token` as `FB_PAGE_TOKEN`. Put the Page `id` in
+   `FB_PAGE_ID`.
+
+The Worker renews the Instagram and Threads tokens about once a week, so they
+don't run out. If you ever generate a new one, just replace the secret: the Worker
+notices and switches to it.
+
+## YouTube (once there's a Shvil channel)
+
+1. At console.cloud.google.com, create a project and enable **YouTube Data API v3**.
+2. Create an API key, restrict it to the YouTube Data API, and save it as `YT_API_KEY`.
+3. Put the channel ID (starts with `UC`; YouTube → Settings → Advanced settings) in
+   `YT_CHANNEL_ID` in `wrangler.toml`.
+
+It uses about 12 of the 10,000 free quota units per run.
+
+## LinkedIn and X
+
+Turn on email notifications so they land in Gmail with the rest:
+
+- **LinkedIn:** Settings → Notifications: email on for comments, mentions and messages.
+- **X (@shvilrun):** Settings → Notifications → Preferences → Email notifications:
+  replies, mentions and direct messages.
+
+## The twice-a-day check in Claude
+
+`claude-task-prompt.md` holds a prompt for a scheduled task that reads these emails.
+
+## Test and run by hand
+
+- `npm test` runs an offline test with made-up data. It needs no tokens.
+- `npx wrangler dev --test-scheduled`, then open `http://localhost:8787/__scheduled`,
+  runs one check locally (put tokens in a `.dev.vars` file, which git ignores).
+- Logs: Cloudflare dashboard → shvil-alerts → Observability.

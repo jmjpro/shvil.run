@@ -1,0 +1,37 @@
+# Shvil alerts: checks Instagram, Facebook, Threads and YouTube for new
+# comments and messages every 30 minutes and emails one digest to your Gmail.
+# A separate Worker from the shvil.run site: deploying one never touches the other.
+name = "shvil-alerts"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+account_id = "4ccc36d0ff3fa44fa340b026cb08e63c"
+
+# No public web address: the Worker only runs on its schedule.
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shvil-alerts"
+database_id = "4dabadf8-48ab-4bea-b6f5-7dbbff340b8c"
+
+[vars]
+GRAPH_VERSION = "v27.0"          # Instagram and Facebook API version
+ALERT_TO = "jmjpro@gmail.com"
+ALERT_FROM = "run@shvil.run"     # the same sender the site's emails use
+# Leave a network's IDs or tokens unset and it is simply skipped.
+# Tokens and keys are secrets, set in the Cloudflare dashboard, never here.
+FB_PAGE_ID = ""
+YT_CHANNEL_ID = ""
+
+# Cloudflare Email Service, the same as the site's owner notices.
+# It can only send to verified addresses, which jmjpro@gmail.com already is.
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["run@shvil.run"]

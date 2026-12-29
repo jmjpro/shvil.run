@@ -6,7 +6,11 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # The alerts Worker has its own workflow (alerts.yml); changes there
+    # don't rebuild or redeploy the site.
+    paths-ignore: ["alerts/**", ".github/workflows/alerts.yml"]
   pull_request:
+    paths-ignore: ["alerts/**", ".github/workflows/alerts.yml"]
   workflow_dispatch: # "Run workflow" button on GitHub, to redeploy by hand
 
 # One deploy at a time; a newer push waits for the one before it.
