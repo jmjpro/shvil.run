@@ -17,7 +17,14 @@ export async function collect(env) {
   const uploads = c.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
   if (!uploads) throw new Error("YouTube channel: no uploads list found, check YT_CHANNEL_ID");
 
-  const list = await getJson(`${HOST}/playlistItems?part=contentDetails,snippet&playlistId=${uploads}&maxResults=10&key=${key}`, "YouTube videos");
+  let list;
+  try {
+    list = await getJson(`${HOST}/playlistItems?part=contentDetails,snippet&playlistId=${uploads}&maxResults=10&key=${key}`, "YouTube videos");
+  } catch (e) {
+    // A channel with no videos yet has no uploads list: nothing to check.
+    if (/playlist.*cannot be found/i.test(e.message)) return out;
+    throw e;
+  }
   for (const v of list.items || []) {
     const vid = v.contentDetails.videoId;
     const title = v.snippet?.title;

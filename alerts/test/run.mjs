@@ -150,3 +150,17 @@ assert(b.started.join() === "YouTube" && b.fresh === 0 && sent.at(-1).subject ==
   assert(!calls.some((u) => u.includes("refresh_access_token")), "a system-user token is never renewed");
   globalThis.fetch = base;
 }
+
+// A new YouTube channel with no videos: no uploads list yet, which isn't an error.
+{
+  const base = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    url = String(url);
+    if (url.includes("youtube/v3/playlistItems")) return new Response(JSON.stringify({ error: { message: "The playlist identified with the request's <code>playlistId</code> parameter cannot be found." } }), { status: 404 });
+    return base(url);
+  };
+  const env4 = { DB: fakeD1(), ALERT_TO: "me@example.com", ALERT_FROM: "a@example.com", EMAIL: { send: async (m) => sent.push(m) }, YT_API_KEY: "YTKEY", YT_CHANNEL_ID: "MYCH" };
+  const y = await run(env4);
+  assert(y.errors.length === 0 && y.started.join() === "YouTube", "a YouTube channel with no videos yet starts without an error");
+  globalThis.fetch = base;
+}
