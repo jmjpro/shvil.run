@@ -27,6 +27,7 @@ ALERT_TO = "jmjpro@gmail.com"
 ALERT_FROM = "run@shvil.run"     # the same sender the site's emails use
 # Leave a network's IDs or tokens unset and it is simply skipped.
 # Tokens and keys are secrets, set in the Cloudflare dashboard, never here.
+IG_USER_ID = "17841450034512671"   # @shvil.run (not secret)
 FB_PAGE_ID = ""
 YT_CHANNEL_ID = ""
 
