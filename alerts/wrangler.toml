@@ -29,7 +29,7 @@ ALERT_FROM = "run@shvil.run"     # the same sender the site's emails use
 # Tokens and keys are secrets, set in the Cloudflare dashboard, never here.
 IG_USER_ID = "17841450034512671"   # @shvil.run (not secret)
 FB_PAGE_ID = ""
-YT_CHANNEL_ID = ""
+YT_CHANNEL_ID = "UCjnyw2hI9qxY1kWwmfeA7jQ"   # Shvil Running, @shvilrun
 
 # Cloudflare Email Service, the same as the site's owner notices.
 # It can only send to verified addresses, which jmjpro@gmail.com already is.

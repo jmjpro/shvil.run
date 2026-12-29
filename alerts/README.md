@@ -73,12 +73,12 @@ The Instagram token never expires. The Worker renews the Threads token about onc
 doesn't run out. If you ever generate a new token, just replace the secret: the Worker
 notices and switches to it.
 
-## YouTube (once there's a Shvil channel)
+## YouTube (channel: Shvil Running, @shvilrun)
 
 1. At console.cloud.google.com, create a project and enable **YouTube Data API v3**.
 2. Create an API key, restrict it to the YouTube Data API, and save it as `YT_API_KEY`.
-3. Put the channel ID (starts with `UC`; YouTube → Settings → Advanced settings) in
-   `YT_CHANNEL_ID` in `wrangler.toml`.
+3. The channel ID is already in `wrangler.toml`. (Google Cloud needs 2-step
+   verification on the Google account before it lets you create a project.)
 
 It uses about 12 of the 10,000 free quota units per run.
 
